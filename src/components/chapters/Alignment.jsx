@@ -78,18 +78,6 @@ export default function Alignment() {
           goodLabel="Grid-Aligned"
         />
       }
-      spotlight={
-        <SpotlightCard appName="Linear" tagline="Linear's interface is a masterclass in grid-based alignment." principleTags={['alignment', 'whitespace', 'hierarchy']}>
-          <AnnotationOverlay annotations={annotations}>
-            <AlignmentMock />
-          </AnnotationOverlay>
-        </SpotlightCard>
-      }
-      takeaway={
-        <div style={{ background: 'linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.08))', border: '1px solid rgba(99,102,241,0.25)', borderRadius: 'var(--radius-xl)', padding: '32px 40px', textAlign: 'center' }}>
-          <p style={{ fontSize: '24px', fontWeight: '800', letterSpacing: '-0.02em' }}>"Nothing should be placed arbitrarily."</p>
-        </div>
-      }
     />
   )
 }

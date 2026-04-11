@@ -247,12 +247,12 @@ export default function Contrast() {
           }
           good={
             <div style={{ padding: '16px' }}>
-              <div style={{ background: '#14141b', borderRadius: '12px', padding: '28px', maxWidth: '360px', border: '1px solid var(--border)' }}>
-                <p style={{ color: 'var(--text-primary)', fontSize: '14px', fontWeight: '600', marginBottom: '8px' }}>Username</p>
-                <div style={{ background: 'var(--bg-primary)', border: '1px solid var(--border)', borderRadius: '6px', padding: '10px', marginBottom: '16px' }}>
-                  <span style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>Enter your username</span>
+              <div style={{ background: '#1a1030', borderRadius: '12px', padding: '28px', maxWidth: '360px', border: '1px solid rgba(124,58,237,0.3)' }}>
+                <p style={{ color: '#F0F0F5', fontSize: '14px', fontWeight: '600', marginBottom: '8px' }}>Username</p>
+                <div style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '6px', padding: '10px', marginBottom: '16px' }}>
+                  <span style={{ color: 'rgba(255,255,255,0.45)', fontSize: '14px' }}>Enter your username</span>
                 </div>
-                <button style={{ background: 'linear-gradient(135deg, var(--accent-start), var(--accent-end))', border: 'none', borderRadius: '8px', padding: '11px 22px', color: 'white', cursor: 'pointer', fontSize: '14px', fontWeight: '700' }}>
+                <button style={{ background: 'linear-gradient(135deg, #7C3AED, #EC4899)', border: 'none', borderRadius: '8px', padding: '11px 22px', color: 'white', cursor: 'pointer', fontSize: '14px', fontWeight: '700' }}>
                   Log In
                 </button>
               </div>
@@ -261,30 +261,6 @@ export default function Contrast() {
           badLabel="Low Contrast"
           goodLabel="WCAG AA Pass"
         />
-      }
-      spotlight={
-        <SpotlightCard
-          appName="Contrast Accessibility"
-          tagline="Good contrast isn't optional — it's a legal requirement in many countries."
-          principleTags={['contrast', 'feedback', 'hierarchy']}
-        >
-          <AnnotationOverlay annotations={accessAnnotations}>
-            <AccessibilityMock />
-          </AnnotationOverlay>
-        </SpotlightCard>
-      }
-      takeaway={
-        <div style={{
-          background: 'linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.08))',
-          border: '1px solid rgba(99,102,241,0.25)',
-          borderRadius: 'var(--radius-xl)',
-          padding: '32px 40px',
-          textAlign: 'center',
-        }}>
-          <p style={{ fontSize: '24px', fontWeight: '800', letterSpacing: '-0.02em' }}>
-            "If users have to squint, you've already failed."
-          </p>
-        </div>
       }
     />
   )

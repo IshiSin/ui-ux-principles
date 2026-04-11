@@ -314,30 +314,6 @@ export default function WhiteSpace() {
           goodLabel="Clean & Editorial"
         />
       }
-      spotlight={
-        <SpotlightCard
-          appName="Google Search"
-          tagline="The most visited page on Earth is mostly empty — and that's the genius."
-          principleTags={['whitespace', 'hierarchy', 'contrast']}
-        >
-          <AnnotationOverlay annotations={googleAnnotations}>
-            <GoogleMock />
-          </AnnotationOverlay>
-        </SpotlightCard>
-      }
-      takeaway={
-        <div style={{
-          background: 'linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.08))',
-          border: '1px solid rgba(99,102,241,0.25)',
-          borderRadius: 'var(--radius-xl)',
-          padding: '32px 40px',
-          textAlign: 'center',
-        }}>
-          <p style={{ fontSize: '24px', fontWeight: '800', letterSpacing: '-0.02em' }}>
-            "When in doubt, add more space."
-          </p>
-        </div>
-      }
     />
   )
 }

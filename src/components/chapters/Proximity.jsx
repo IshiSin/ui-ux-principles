@@ -81,18 +81,6 @@ export default function Proximity() {
           goodLabel="Proper Grouping"
         />
       }
-      spotlight={
-        <SpotlightCard appName="Form Design" tagline="Proximity makes form fields feel like coherent groups, not scattered elements." principleTags={['proximity', 'alignment', 'whitespace']}>
-          <AnnotationOverlay annotations={annotations}>
-            <FormMock />
-          </AnnotationOverlay>
-        </SpotlightCard>
-      }
-      takeaway={
-        <div style={{ background: 'linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.08))', border: '1px solid rgba(99,102,241,0.25)', borderRadius: 'var(--radius-xl)', padding: '32px 40px', textAlign: 'center' }}>
-          <p style={{ fontSize: '24px', fontWeight: '800', letterSpacing: '-0.02em' }}>"Close together means belongs together."</p>
-        </div>
-      }
     />
   )
 }

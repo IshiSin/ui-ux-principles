@@ -79,18 +79,6 @@ export default function Repetition() {
           goodLabel="Consistent Buttons"
         />
       }
-      spotlight={
-        <SpotlightCard appName="Design Systems" tagline="The best product teams build a design system so repetition is automatic." principleTags={['repetition', 'alignment', 'hierarchy']}>
-          <AnnotationOverlay annotations={annotations}>
-            <ConsistencyMock />
-          </AnnotationOverlay>
-        </SpotlightCard>
-      }
-      takeaway={
-        <div style={{ background: 'linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.08))', border: '1px solid rgba(99,102,241,0.25)', borderRadius: 'var(--radius-xl)', padding: '32px 40px', textAlign: 'center' }}>
-          <p style={{ fontSize: '24px', fontWeight: '800', letterSpacing: '-0.02em' }}>"Consistency is the sign of a mature design."</p>
-        </div>
-      }
     />
   )
 }

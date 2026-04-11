@@ -90,18 +90,6 @@ export default function GestaltPrinciples() {
           goodLabel="Gestalt Groups"
         />
       }
-      spotlight={
-        <SpotlightCard appName="Gestalt Laws" tagline="Closure, similarity, proximity, continuity — the laws your brain runs on." principleTags={['gestalt', 'proximity', 'repetition']}>
-          <AnnotationOverlay annotations={annotations}>
-            <GestaltMock />
-          </AnnotationOverlay>
-        </SpotlightCard>
-      }
-      takeaway={
-        <div style={{ background: 'linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.08))', border: '1px solid rgba(99,102,241,0.25)', borderRadius: 'var(--radius-xl)', padding: '32px 40px', textAlign: 'center' }}>
-          <p style={{ fontSize: '24px', fontWeight: '800', letterSpacing: '-0.02em' }}>"The whole is greater than the sum of its parts."</p>
-        </div>
-      }
     />
   )
 }

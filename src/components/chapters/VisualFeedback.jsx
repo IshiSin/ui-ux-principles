@@ -158,7 +158,7 @@ function FeedbackMock() {
               background: colors[i],
               border: i === 1 ? '1px solid var(--border)' : i === 2 ? '1px solid var(--error)' : 'none',
               borderRadius: '8px',
-              color: i === 2 ? 'var(--error)' : 'var(--text-primary)',
+              color: i === 0 ? 'white' : i === 2 ? 'var(--error)' : 'var(--text-primary)',
               cursor: 'pointer',
               fontWeight: '700',
               fontSize: '14px',
@@ -192,10 +192,10 @@ export default function VisualFeedback() {
         <GoodBadToggle
           bad={
             <div style={{ padding: '24px', background: 'var(--bg-card)', borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'flex-start' }}>
-              <button style={{ padding: '10px 20px', background: '#2a2a35', border: 'none', borderRadius: '8px', color: 'var(--text-primary)', cursor: 'pointer', fontSize: '14px' }}>
+              <button style={{ padding: '10px 20px', background: '#2a2a35', border: 'none', borderRadius: '8px', color: 'rgba(255,255,255,0.6)', cursor: 'pointer', fontSize: '14px' }}>
                 Submit (no feedback)
               </button>
-              <input style={{ background: '#1a1a24', border: '1px solid #2a2a35', borderRadius: '6px', padding: '10px', color: 'var(--text-primary)', fontSize: '14px', width: '200px' }} placeholder="No focus style" />
+              <input style={{ background: '#1a1a24', border: '1px solid #2a2a35', borderRadius: '6px', padding: '10px', color: 'rgba(255,255,255,0.6)', fontSize: '14px', width: '200px' }} placeholder="No focus style" />
               <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>Nothing changes when you interact. Did it work?</p>
             </div>
           }
@@ -215,18 +215,6 @@ export default function VisualFeedback() {
           badLabel="Silent Interface"
           goodLabel="Responsive Interface"
         />
-      }
-      spotlight={
-        <SpotlightCard appName="Interactive Buttons" tagline="Hover, active, focus, disabled — every state should be visually distinct." principleTags={['feedback', 'contrast', 'color']}>
-          <AnnotationOverlay annotations={feedbackAnnotations}>
-            <FeedbackMock />
-          </AnnotationOverlay>
-        </SpotlightCard>
-      }
-      takeaway={
-        <div style={{ background: 'linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.08))', border: '1px solid rgba(99,102,241,0.25)', borderRadius: 'var(--radius-xl)', padding: '32px 40px', textAlign: 'center' }}>
-          <p style={{ fontSize: '24px', fontWeight: '800', letterSpacing: '-0.02em' }}>"Design every state — hover, active, focus, disabled, error, loading, success."</p>
-        </div>
       }
     />
   )

@@ -26,7 +26,7 @@ function Section({ label, children, delay = 0 }) {
   )
 }
 
-export default function ChapterLayout({ hero, playground, goodBad, spotlight, takeaway }) {
+export default function ChapterLayout({ hero, playground, insight, goodBad, takeaway }) {
   return (
     <div style={{
       maxWidth: 'var(--content-max)',
@@ -36,7 +36,7 @@ export default function ChapterLayout({ hero, playground, goodBad, spotlight, ta
       <Section delay={0}>{hero}</Section>
       <Section label="Playground" delay={0.05}>{playground}</Section>
       <Section label="Good vs Bad" delay={0.05}>{goodBad}</Section>
-      <Section label="Real-World Spotlight" delay={0.05}>{spotlight}</Section>
+      <Section delay={0.05}>{insight}</Section>
       <Section label="Takeaway" delay={0.05}>{takeaway}</Section>
     </div>
   )

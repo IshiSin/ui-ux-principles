@@ -83,18 +83,6 @@ export default function ColorTheory() {
           goodLabel="Color Harmony"
         />
       }
-      spotlight={
-        <SpotlightCard appName="Color Systems" tagline="A disciplined color palette makes the brand instantly recognizable." principleTags={['color', 'contrast', 'hierarchy']}>
-          <AnnotationOverlay annotations={annotations}>
-            <ColorMock />
-          </AnnotationOverlay>
-        </SpotlightCard>
-      }
-      takeaway={
-        <div style={{ background: 'linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.08))', border: '1px solid rgba(99,102,241,0.25)', borderRadius: 'var(--radius-xl)', padding: '32px 40px', textAlign: 'center' }}>
-          <p style={{ fontSize: '24px', fontWeight: '800', letterSpacing: '-0.02em' }}>"Use color with purpose, not with abandon."</p>
-        </div>
-      }
     />
   )
 }
