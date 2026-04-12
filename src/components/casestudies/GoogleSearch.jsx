@@ -4,15 +4,15 @@ import GoodBadToggle from '../shared/GoodBadToggle'
 import PrincipleTag from '../shared/PrincipleTag'
 
 const homepageAnnotations = [
-  { id: 'searchbar', x: 15, y: 42, width: 70, height: 18, title: 'Search Bar Isolation', description: 'The single search bar sits alone in the center. White space forces focus — nothing competes.' },
-  { id: 'emptyspace', x: 3, y: 8, width: 94, height: 32, title: 'Strategic Empty Space', description: 'Half the page is intentionally empty. This is not wasted — it\'s confidence. Google is so powerful, they need only a box.' },
-  { id: 'luckybtn', x: 38, y: 68, width: 24, height: 12, title: '"I\'m Feeling Lucky"', description: 'A secondary action with less emphasis. Same size as the primary button, but named playfully — users learn its secondary nature through usage.' },
+  { id: 'searchbar', x: 15, y: 42, width: 70, height: 18, title: 'Search Bar Isolation', description: 'The single search bar sits alone in the center. White space forces focus, nothing competes.' },
+  { id: 'emptyspace', x: 3, y: 8, width: 94, height: 32, title: 'Strategic Empty Space', description: 'Half the page is intentionally empty. This is not wasted, it\'s confidence. Google is so powerful, they need only a box.' },
+  { id: 'luckybtn', x: 38, y: 68, width: 24, height: 12, title: '"I\'m Feeling Lucky"', description: 'A secondary action with less emphasis. Same size as the primary button, but named playfully, users learn its secondary nature through usage.' },
 ]
 
 const resultsAnnotations = [
   { id: 'bluelinks', x: 2, y: 8, width: 70, height: 15, title: 'Blue Links', description: '#4285F4 blue links are a UX convention so strong that changing them confuses users. Google kept them for 25 years.' },
   { id: 'greenurl', x: 2, y: 24, width: 60, height: 10, title: 'Green URL', description: 'The URL is displayed in green, clearly different from the clickable blue title. Users know exactly what they\'re clicking on.' },
-  { id: 'snippet', x: 2, y: 34, width: 75, height: 20, title: 'Snippet Text', description: 'Gray body text with keyword highlighting. Users scan snippets to verify relevance before clicking — this reduces bounces.' },
+  { id: 'snippet', x: 2, y: 34, width: 75, height: 20, title: 'Snippet Text', description: 'Gray body text with keyword highlighting. Users scan snippets to verify relevance before clicking, this reduces bounces.' },
   { id: 'paa', x: 2, y: 65, width: 80, height: 30, title: '"People Also Ask"', description: 'A secondary hierarchy of related questions. Google uses this to capture users who didn\'t find exactly what they needed in results.' },
 ]
 
@@ -56,8 +56,8 @@ function GoogleHomepage() {
 
 function GoogleResults() {
   const results = [
-    { title: 'UX Design Principles — A Complete Guide', url: 'uxdesign.cc › principles › complete-guide', snippet: 'Explore the fundamental principles of UX design, including visual hierarchy, contrast, alignment, and proximity. Used by 10M+ designers.' },
-    { title: 'What is UX Design? — Nielsen Norman Group', url: 'nngroup.com › articles › ux-design', snippet: 'User experience design encompasses all aspects of the end-user\'s interaction with the company, its services, and its products.' },
+    { title: 'UX Design Principles, A Complete Guide', url: 'uxdesign.cc › principles › complete-guide', snippet: 'Explore the fundamental principles of UX design, including visual hierarchy, contrast, alignment, and proximity. Used by 10M+ designers.' },
+    { title: 'What is UX Design?, Nielsen Norman Group', url: 'nngroup.com › articles › ux-design', snippet: 'User experience design encompasses all aspects of the end-user\'s interaction with the company, its services, and its products.' },
     { title: 'UX Design Course | Google Career Certificates', url: 'grow.google › certificates › ux-design', snippet: 'Get professional training in UX design and earn a credential from Google. No degree or experience required.' },
     { title: 'UI/UX Design: The Complete Guide 2026', url: 'interaction-design.org › courses › ui-ux', snippet: 'Master the full UX design process from user research and wireframing to prototyping and visual design.' },
   ]
@@ -65,7 +65,7 @@ function GoogleResults() {
   const paa = ['What are the 5 principles of UX design?', 'How do I learn UX design for free?', 'What tools do UX designers use?']
 
   return (
-    <div style={{ background: 'white', borderRadius: 'var(--radius-lg)', padding: '24px 32px', minHeight: '320px' }}>
+    <div style={{ background: 'white', borderRadius: 'var(--radius-lg)', padding: '36px 44px', minHeight: '320px' }}>
       {/* Search bar */}
       <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '20px', paddingBottom: '16px', borderBottom: '1px solid #e5e5e5' }}>
         <span style={{ color: '#4285f4', fontSize: '24px', fontWeight: '700', fontFamily: 'Product Sans, Arial' }}>G</span>
@@ -81,7 +81,7 @@ function GoogleResults() {
         <p style={{ fontSize: '13px', color: '#70757a', marginBottom: '16px', fontFamily: 'Arial' }}>About 4,890,000,000 results (0.48 seconds)</p>
 
         {results.map((r, i) => (
-          <div key={i} style={{ marginBottom: '20px' }}>
+          <div key={i} style={{ marginBottom: '28px' }}>
             <p style={{ fontSize: '12px', color: '#4d5156', fontFamily: 'Arial', marginBottom: '2px' }}>
               <span style={{ fontSize: '14px' }}>🌐</span> {r.url}
             </p>
@@ -140,9 +140,9 @@ export default function GoogleSearch() {
   const [activeTab, setActiveTab] = useState('Homepage')
 
   return (
-    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '48px 32px 80px' }}>
+    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '60px 36px 100px' }}>
       {/* Hero */}
-      <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+      <div style={{ textAlign: 'center', marginBottom: '64px' }}>
         <p style={{ fontSize: '11px', fontWeight: '700', letterSpacing: '0.1em', color: 'var(--accent-start)', textTransform: 'uppercase', marginBottom: '12px' }}>Case Study</p>
         <h1 style={{ fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: '900', lineHeight: 1.1, letterSpacing: '-0.03em', marginBottom: '16px' }}>
           Google Search
@@ -162,7 +162,7 @@ export default function GoogleSearch() {
       </div>
 
       {/* Annotated mock */}
-      <div style={{ marginBottom: '48px' }}>
+      <div style={{ marginBottom: '64px' }}>
         <AnnotationOverlay annotations={activeTab === 'Homepage' ? homepageAnnotations : resultsAnnotations}>
           {activeTab === 'Homepage' ? <GoogleHomepage /> : <GoogleResults />}
         </AnnotationOverlay>
@@ -172,11 +172,11 @@ export default function GoogleSearch() {
       </div>
 
       {/* Good vs Bad */}
-      <div style={{ marginBottom: '48px' }}>
+      <div style={{ marginBottom: '64px' }}>
         <p style={{ fontSize: '10px', fontWeight: '700', letterSpacing: '0.12em', color: 'var(--accent-start)', textTransform: 'uppercase', marginBottom: '16px' }}>What If Bad</p>
         <GoodBadToggle
-          bad={<div style={{ padding: '16px' }}><BadHomepage /></div>}
-          good={<div style={{ padding: '16px' }}><GoogleHomepage /></div>}
+          bad={<div style={{ padding: '28px' }}><BadHomepage /></div>}
+          good={<div style={{ padding: '28px' }}><GoogleHomepage /></div>}
           badLabel="If Google Were Busy"
           goodLabel="Actual Google"
         />

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Folder, Bell, Settings, User } from 'lucide-react'
 import ChapterLayout from '../shared/ChapterLayout'
 
 // Side-by-side pricing card comparison
@@ -26,7 +27,7 @@ function PricingComparison() {
           background: '#1a1a24',
           border: '1px solid #2a2a35',
           borderRadius: '12px',
-          padding: '24px',
+          padding: '36px',
           flex: 1,
           display: 'flex',
           flexDirection: 'column',
@@ -51,8 +52,8 @@ function PricingComparison() {
             fontSize: '14px', fontWeight: '400', cursor: 'pointer',
           }}>Get Started</button>
         </div>
-        <p style={{ fontSize: '12px', color: '#3D2A6B', marginTop: '10px', lineHeight: 1.6, textAlign: 'center' }}>
-          Every element is the same size, weight, and color. Nothing stands out — the eye has no entry point.
+        <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '10px', lineHeight: 1.6, textAlign: 'center' }}>
+          Every element is the same size, weight, and color. Nothing stands out, the eye has no entry point.
         </p>
       </div>
 
@@ -71,7 +72,7 @@ function PricingComparison() {
           background: '#1a1030',
           border: '1px solid rgba(124,58,237,0.4)',
           borderRadius: '12px',
-          padding: '24px',
+          padding: '36px',
           flex: 1,
         }}>
           <p style={{ fontSize: '11px', fontWeight: '700', letterSpacing: '0.1em', color: '#a78bfa', textTransform: 'uppercase', marginBottom: '12px' }}>Pro Plan</p>
@@ -93,7 +94,7 @@ function PricingComparison() {
             color: 'white', fontSize: '14px', fontWeight: '700', cursor: 'pointer',
           }}>Get Started →</button>
         </div>
-        <p style={{ fontSize: '12px', color: '#3D2A6B', marginTop: '10px', lineHeight: 1.6, textAlign: 'center' }}>
+        <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '10px', lineHeight: 1.6, textAlign: 'center' }}>
           Weight, size, color, and contrast each do different jobs. The price leads, the plan label anchors, the button closes.
         </p>
       </div>
@@ -133,7 +134,7 @@ function ProfileCard({ strategy }) {
       background: '#14141B',
       border: '1px solid #2A2A35',
       borderRadius: '14px',
-      padding: '24px',
+      padding: '32px',
       width: '240px',
     }}>
       {/* Avatar */}
@@ -179,9 +180,9 @@ function FontWeightVsSize() {
       badge: 'Common mistake',
       badgeColor: '#EF4444',
       notes: [
-        { top: '18%', text: '34px — way too large just to signal importance' },
-        { top: '42%', text: '9px — unreadably small for secondary info' },
-        { top: '72%', text: '9px body — strains eyes, feels unpolished' },
+        { text: '34px, way too large just to signal importance' },
+        { text: '9px, unreadably small for secondary info' },
+        { text: '9px body, strains eyes, feels unpolished' },
       ],
     },
     {
@@ -190,9 +191,9 @@ function FontWeightVsSize() {
       badge: 'Better approach',
       badgeColor: '#22C55E',
       notes: [
-        { top: '18%', text: '20px + 800 weight — reasonable size, bold contrast does the work' },
-        { top: '42%', text: '14px accent color — color alone creates the secondary tier' },
-        { top: '72%', text: '13px muted — comfortable to read, clearly subordinate' },
+        { text: '20px + 800 weight, reasonable size, bold contrast does the work' },
+        { text: '14px accent color, color alone creates the secondary tier' },
+        { text: '13px muted, comfortable to read, clearly subordinate' },
       ],
     },
   ]
@@ -214,29 +215,36 @@ function FontWeightVsSize() {
           Leaning on size alone pushes primary text too large and secondary text dangerously small.
           Font <strong style={{ color: 'var(--text-primary)' }}>weight</strong> and{' '}
           <strong style={{ color: 'var(--text-primary)' }}>color</strong> can signal importance
-          just as clearly — at sizes that actually feel comfortable.
+          just as clearly, at sizes that actually feel comfortable.
         </p>
       </div>
 
       {/* Side-by-side cards */}
-      <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
+        {/* Headers row — centered over their cards */}
         {panels.map(panel => (
-          <div key={panel.id} style={{ flex: '1', minWidth: '260px' }}>
-            {/* Panel header */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-              <span style={{
-                fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em',
-                padding: '3px 8px', borderRadius: '4px',
-                background: `${panel.badgeColor}22`,
-                color: panel.badgeColor,
-                textTransform: 'uppercase',
-              }}>
-                {panel.badge}
-              </span>
-              <p style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{panel.label}</p>
-            </div>
+          <div key={`header-${panel.id}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
+            <span style={{
+              fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em',
+              padding: '3px 8px', borderRadius: '4px',
+              background: `${panel.badgeColor}22`,
+              color: panel.badgeColor,
+              textTransform: 'uppercase',
+              flexShrink: 0,
+            }}>
+              {panel.badge}
+            </span>
+            <p style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{panel.label}</p>
+          </div>
+        ))}
 
-            {/* Card + callouts */}
+        {/* Cards row — centered under their headers */}
+        {panels.map(panel => (
+          <div
+            key={`card-${panel.id}`}
+            style={{ display: 'flex', justifyContent: 'center' }}
+          >
+            {/* Inner wrapper is the positioning context for callouts */}
             <div
               style={{ position: 'relative', display: 'inline-block' }}
               onMouseEnter={() => setHovered(panel.id)}
@@ -245,32 +253,43 @@ function FontWeightVsSize() {
               <ProfileCard strategy={panel.id} />
 
               {/* Annotation callouts on hover */}
-              {hovered === panel.id && panel.notes.map((note, i) => (
+              {hovered === panel.id && (
                 <div
-                  key={i}
                   style={{
                     position: 'absolute',
-                    top: note.top,
+                    top: 0,
                     left: '260px',
-                    width: '180px',
-                    background: '#0A0A0F',
-                    border: `1px solid ${panel.badgeColor}55`,
-                    borderRadius: '8px',
-                    padding: '8px 10px',
-                    fontSize: '11px',
-                    color: 'rgba(255,255,255,0.65)',
-                    lineHeight: 1.5,
+                    width: '185px',
+                    height: '100%',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-evenly',
                     pointerEvents: 'none',
                     zIndex: 10,
-                    boxShadow: `0 4px 16px rgba(0,0,0,0.4)`,
                   }}
                 >
-                  <span style={{ color: panel.badgeColor, fontWeight: '700', display: 'block', marginBottom: '2px' }}>
-                    {i === 0 ? 'Primary' : i === 1 ? 'Secondary' : 'Body'}
-                  </span>
-                  {note.text}
+                  {panel.notes.map((note, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        background: '#0A0A0F',
+                        border: `1px solid ${panel.badgeColor}55`,
+                        borderRadius: '8px',
+                        padding: '8px 10px',
+                        fontSize: '11px',
+                        color: 'rgba(255,255,255,0.65)',
+                        lineHeight: 1.5,
+                        boxShadow: '0 4px 16px rgba(0,0,0,0.4)',
+                      }}
+                    >
+                      <span style={{ color: panel.badgeColor, fontWeight: '700', display: 'block', marginBottom: '2px' }}>
+                        {i === 0 ? 'Primary' : i === 1 ? 'Secondary' : 'Body'}
+                      </span>
+                      {note.text}
+                    </div>
+                  ))}
                 </div>
-              ))}
+              )}
             </div>
           </div>
         ))}
@@ -325,16 +344,16 @@ function NotifCard({ variant }) {
 
   if (isWhite) {
     primaryColor   = '#111827'
-    secondaryColor = '#6b7280'   // grey — works because grey IS closer to white
+    secondaryColor = '#6b7280'   // grey, works because grey IS closer to white
     metaColor      = '#9ca3af'
   } else if (variant === 'opacity') {
     primaryColor   = '#ffffff'
-    secondaryColor = 'rgba(255,255,255,0.45)'  // white + opacity — looks washed/disabled
+    secondaryColor = 'rgba(255,255,255,0.45)'  // white + opacity, looks washed/disabled
     metaColor      = 'rgba(255,255,255,0.3)'
   } else {
     // variant === 'tinted'
     primaryColor   = '#ffffff'
-    secondaryColor = '#a5b4fc'   // indigo-tinted — sits between bg and white
+    secondaryColor = '#a5b4fc'   // indigo-tinted, sits between bg and white
     metaColor      = '#818cf8'
   }
 
@@ -386,20 +405,20 @@ function ContrastOnBackground() {
       badge: 'White bg',
       badgeColor: '#6366F1',
       title: 'Grey works here',
-      desc: 'Grey sits between white and black — it reduces contrast relative to the background, so it reads as secondary.',
-      verdict: null,
+      desc: 'Grey sits between white and black, it reduces contrast relative to the background, so it reads as secondary.',
+      verdict: 'neutral',
     },
     {
       variant: 'opacity',
-      badge: 'Colored bg — opacity',
+      badge: 'Colored bg, opacity',
       badgeColor: '#EF4444',
       title: 'Tempting shortcut',
-      desc: 'White text at low opacity feels logical, but the blended result looks flat, washed out — often mistaken for disabled.',
+      desc: 'White text at low opacity feels logical, but the blended result looks flat, washed out, often mistaken for disabled.',
       verdict: 'bad',
     },
     {
       variant: 'tinted',
-      badge: 'Colored bg — tinted',
+      badge: 'Colored bg, tinted',
       badgeColor: '#22C55E',
       title: 'Tint from the background',
       desc: "Pick a lighter shade from the background's own hue. It reduces contrast without losing vibrancy or looking broken.",
@@ -416,81 +435,209 @@ function ContrastOnBackground() {
       marginTop: '64px',
     }}>
       {/* Header */}
-      <div style={{ marginBottom: '28px' }}>
+      <div style={{ marginBottom: '24px' }}>
         <p style={{ fontSize: '18px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
           Grey text only works on white backgrounds
         </p>
-        <p style={{ fontSize: '13px', fontWeight: '600', color: 'var(--accent-start)', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-          De-emphasise by closing the gap to the background — not by going grey
-        </p>
-        <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.7 }}>
-          The real effect isn't "grey" — it's{' '}
-          <strong style={{ color: 'var(--text-primary)' }}>reduced contrast relative to the background</strong>.
-          On a coloured surface, grey doesn't achieve that. And lowering opacity isn't the fix either — it just looks washed out or disabled.
+        <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+          Text reads as <strong style={{ color: 'var(--text-primary)' }}>secondary</strong> when it has lower contrast with the background than the primary text — not because it's grey.
+          On a white surface, grey achieves this naturally. On a coloured surface, grey loses that relationship: it can look disabled, broken, or just wrong.
+          The fix: use a <strong style={{ color: 'var(--text-primary)' }}>tint of the background hue</strong> — it reduces contrast while staying in harmony with the surface.
         </p>
       </div>
 
       {/* Three-column comparison */}
-      <div style={{ display: 'flex', gap: '28px', flexWrap: 'wrap', alignItems: 'flex-start', marginBottom: '28px' }}>
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: '1fr 1fr 1fr',
+        gap: '0 28px',
+      }}>
+        {/* Row 1: badges */}
         {columns.map(col => (
-          <div key={col.variant} style={{ flex: '1', minWidth: '220px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-              <span style={{
-                fontSize: '10px', fontWeight: '700', letterSpacing: '0.08em',
-                padding: '3px 8px', borderRadius: '4px',
-                background: `${col.badgeColor}22`, color: col.badgeColor,
-                textTransform: 'uppercase',
-              }}>
-                {col.badge}
-              </span>
-            </div>
-
-            <NotifCard variant={col.variant} />
-
-            {col.verdict && (
-              <div style={{
-                marginTop: '10px',
-                display: 'inline-flex', alignItems: 'center', gap: '5px',
-                padding: '4px 10px', borderRadius: '20px',
-                background: col.verdict === 'good' ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)',
-                border: `1px solid ${col.verdict === 'good' ? 'rgba(34,197,94,0.3)' : 'rgba(239,68,68,0.3)'}`,
-              }}>
-                <span style={{ fontSize: '11px', color: col.verdict === 'good' ? '#22C55E' : '#EF4444', fontWeight: '600' }}>
-                  {col.verdict === 'good' ? '✓ Looks correct' : '✗ Looks disabled'}
-                </span>
-              </div>
-            )}
-
-            <p style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.6, marginTop: '10px', maxWidth: '220px' }}>
-              {col.desc}
-            </p>
+          <div key={`badge-${col.variant}`} style={{ display: 'flex', alignItems: 'center', marginBottom: '12px' }}>
+            <span style={{
+              fontSize: '10px', fontWeight: '700', letterSpacing: '0.08em',
+              padding: '3px 8px', borderRadius: '4px',
+              background: `${col.badgeColor}22`, color: col.badgeColor,
+              textTransform: 'uppercase',
+            }}>
+              {col.badge}
+            </span>
           </div>
         ))}
-      </div>
 
-      {/* Rule strip */}
-      <div style={{
-        padding: '14px 20px',
-        background: 'rgba(99,102,241,0.08)',
-        border: '1px solid rgba(99,102,241,0.2)',
-        borderRadius: '10px',
-        fontSize: '13px',
-        color: 'var(--text-secondary)',
-        lineHeight: 1.6,
-      }}>
-        <strong style={{ color: 'var(--text-primary)' }}>The rule: </strong>
-        de-emphasised text should move toward the background colour, not toward grey.
-        On white → use grey. On indigo → use light indigo. On green → use light green.
+        {/* Row 2: cards */}
+        {columns.map(col => (
+          <div key={`card-${col.variant}`}>
+            <NotifCard variant={col.variant} />
+          </div>
+        ))}
+
+        {/* Row 3: verdicts */}
+        {columns.map(col => (
+          <div key={`verdict-${col.variant}`} style={{ marginTop: '10px', display: 'flex', alignItems: 'center' }}>
+            {(() => {
+              const cfg = col.verdict === 'good'
+                ? { bg: 'rgba(34,197,94,0.1)', border: 'rgba(34,197,94,0.3)', color: '#22C55E', label: '✓ Looks correct' }
+                : col.verdict === 'bad'
+                ? { bg: 'rgba(239,68,68,0.1)', border: 'rgba(239,68,68,0.3)', color: '#EF4444', label: '✗ Looks disabled' }
+                : { bg: 'rgba(99,102,241,0.1)', border: 'rgba(99,102,241,0.3)', color: '#6366F1', label: '✓ Reads as secondary' }
+              return (
+                <div style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '5px',
+                  padding: '4px 10px', borderRadius: '20px',
+                  background: cfg.bg, border: `1px solid ${cfg.border}`,
+                }}>
+                  <span style={{ fontSize: '11px', color: cfg.color, fontWeight: '600' }}>{cfg.label}</span>
+                </div>
+              )
+            })()}
+          </div>
+        ))}
       </div>
     </div>
   )
 }
 
-// ── Design Insight: data hierarchy — don't flatten everything into label: value ──
+// ── Design Insight: contrast and weight as emphasis tools ──
+
+function ContrastWeightInsight() {
+  const iconItems = [
+    { Icon: Folder, label: 'Projects', sub: '4 active' },
+    { Icon: Bell, label: 'Notifications', sub: '2 unread' },
+    { Icon: Settings, label: 'Settings', sub: 'General' },
+    { Icon: User, label: 'Profile', sub: 'Edit info' },
+  ]
+
+  return (
+    <div style={{
+      background: 'var(--bg-card)',
+      border: '1px solid var(--border)',
+      borderRadius: 'var(--radius-lg)',
+      padding: '32px',
+      marginTop: '64px',
+    }}>
+
+      {/* ── Section 1: Icons + contrast ── */}
+      <div style={{ marginBottom: '48px' }}>
+        <p style={{ fontSize: '18px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
+          Lower contrast de-emphasizes without removing
+        </p>
+        <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '24px' }}>
+          Icons next to text are usually <strong style={{ color: 'var(--text-primary)' }}>supporting actors</strong>, not the headline.
+          When they're rendered at full contrast they compete — the eye can't tell what to focus on.
+          Dropping their contrast makes them visually recede, so the <strong style={{ color: 'var(--text-primary)' }}>label becomes primary</strong> without hiding the icon.
+        </p>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+          {[
+            { label: 'Full contrast icons', color: '#EF4444', iconOpacity: 1 },
+            { label: 'De-emphasized icons', color: '#22C55E', iconOpacity: 0.35 },
+          ].map(({ label, color, iconOpacity }) => (
+            <div key={label}>
+              <span style={{
+                display: 'inline-block', marginBottom: '12px',
+                fontSize: '10px', fontWeight: '700', letterSpacing: '0.08em',
+                padding: '3px 8px', borderRadius: '4px',
+                background: `${color}18`, color, textTransform: 'uppercase',
+              }}>{label}</span>
+              <div style={{
+                background: '#ffffff',
+                border: '1px solid #e5e7eb',
+                borderRadius: '10px',
+                overflow: 'hidden',
+              }}>
+                {iconItems.map(({ Icon, label: itemLabel, sub }, i) => (
+                  <div key={itemLabel} style={{
+                    display: 'flex', alignItems: 'center', gap: '12px',
+                    padding: '12px 16px',
+                    borderBottom: i < iconItems.length - 1 ? '1px solid #f3f4f6' : 'none',
+                  }}>
+                    <Icon size={16} fill="#111827" stroke="none" style={{ opacity: iconOpacity, flexShrink: 0 }} />
+                    <div>
+                      <p style={{ fontSize: '13px', fontWeight: '500', color: '#111827', margin: 0 }}>{itemLabel}</p>
+                      <p style={{ fontSize: '11px', color: '#6b7280', margin: 0 }}>{sub}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Section 2: Weight vs darkness ── */}
+      <div style={{ borderTop: '1px solid var(--border)', paddingTop: '36px' }}>
+        <p style={{ fontSize: '18px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
+          Increase weight, not darkness, to add emphasis softly
+        </p>
+        <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '24px' }}>
+          When a border or divider feels too invisible, the instinct is to darken it.
+          But a darker border on a light background can look <strong style={{ color: 'var(--text-primary)' }}>harsh and noisy</strong> — it draws too much attention to itself.
+          Making it <strong style={{ color: 'var(--text-primary)' }}>thicker at the same light colour</strong> adds presence and structure without the visual noise.
+        </p>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+          {[
+            {
+              label: 'Darker border', color: '#EF4444',
+              borderColor: '#9ca3af', borderWidth: '1px',
+              note: 'Feels harsh — competes with content',
+            },
+            {
+              label: 'Thicker, soft border', color: '#22C55E',
+              borderColor: '#e5e7eb', borderWidth: '3px',
+              note: 'Feels structured — border stays soft',
+            },
+          ].map(({ label, color, borderColor, borderWidth, note }) => (
+            <div key={label}>
+              <span style={{
+                display: 'inline-block', marginBottom: '12px',
+                fontSize: '10px', fontWeight: '700', letterSpacing: '0.08em',
+                padding: '3px 8px', borderRadius: '4px',
+                background: `${color}18`, color, textTransform: 'uppercase',
+              }}>{label}</span>
+              <div style={{
+                background: '#ffffff',
+                borderRadius: '10px',
+                overflow: 'hidden',
+                border: '1px solid #e5e7eb',
+              }}>
+                <div style={{ padding: '16px 20px' }}>
+                  <p style={{ fontSize: '13px', fontWeight: '700', color: '#111827', marginBottom: '2px' }}>Billing</p>
+                  <p style={{ fontSize: '12px', color: '#6b7280' }}>Pro plan · $12/mo</p>
+                </div>
+                <div style={{ height: borderWidth, background: borderColor }} />
+                <div style={{ padding: '16px 20px' }}>
+                  <p style={{ fontSize: '13px', fontWeight: '700', color: '#111827', marginBottom: '2px' }}>Members</p>
+                  <p style={{ fontSize: '12px', color: '#6b7280' }}>3 seats used</p>
+                </div>
+                <div style={{ height: borderWidth, background: borderColor }} />
+                <div style={{ padding: '16px 20px' }}>
+                  <p style={{ fontSize: '13px', fontWeight: '700', color: '#111827', marginBottom: '2px' }}>Security</p>
+                  <p style={{ fontSize: '12px', color: '#6b7280' }}>2FA enabled</p>
+                </div>
+              </div>
+              <p style={{ fontSize: '11px', color: 'var(--text-secondary)', marginTop: '8px', fontStyle: 'italic' }}>{note}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  )
+}
+
+// ── Design Insight: data hierarchy, don't flatten everything into label: value ──
 
 function DataLabelInsight() {
-  const [view, setView] = useState('naive')
-  const isDesigned = view === 'designed'
+  const notes = [
+    'Vary size and weight to create a visual entry point',
+    'Email format is self-labelling — no prefix needed',
+    'A badge communicates status without "Status: Shipped"',
+    '$89.97 is obviously a price — the label is noise',
+    'Embed context in the value: "12 left in stock", not "In stock: 12"',
+  ]
 
   return (
     <div style={{
@@ -503,91 +650,60 @@ function DataLabelInsight() {
       {/* Intro */}
       <div style={{ marginBottom: '28px' }}>
         <p style={{ fontSize: '18px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '8px' }}>
-          Don't flatten data into <code style={{ fontFamily: 'monospace', fontSize: '16px', background: 'rgba(99,102,241,0.1)', padding: '1px 6px', borderRadius: '4px' }}>label: value</code> pairs
+          Don't flatten data into <code style={{ fontFamily: 'var(--font-mono)', fontSize: '15px', background: 'rgba(194,74,0,0.08)', padding: '1px 6px', borderRadius: '4px', color: 'var(--accent-start)' }}>label: value</code> pairs
         </p>
         <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.7 }}>
-          When displaying data, it's easy to reach for a naive <em>label: value</em> format. The problem is that every
-          piece of data gets equal visual weight — and equal emphasis is no emphasis. Most of the time,
+          Every piece of data gets equal visual weight — and equal emphasis is no emphasis. Most of the time,
           {' '}<strong style={{ color: 'var(--text-primary)' }}>format and context do the labelling job for you.</strong>
         </p>
       </div>
 
-      {/* Toggle */}
-      <div style={{
-        display: 'flex', gap: '4px', marginBottom: '24px',
-        background: 'var(--bg-primary)', border: '1px solid var(--border)',
-        borderRadius: 'var(--radius-md)', padding: '4px', width: 'fit-content',
-      }}>
-        {[['naive', 'Naive label: value'], ['designed', 'Hierarchy-aware']].map(([key, label]) => (
-          <button
-            key={key}
-            onClick={() => setView(key)}
-            style={{
-              padding: '7px 16px', borderRadius: '6px', border: 'none', cursor: 'pointer',
-              fontSize: '13px', fontWeight: '600', transition: 'all 0.2s',
-              background: view === key
-                ? key === 'naive' ? 'rgba(239,68,68,0.12)' : 'rgba(34,197,94,0.12)'
-                : 'transparent',
-              color: view === key
-                ? key === 'naive' ? '#EF4444' : '#22C55E'
-                : 'var(--text-secondary)',
-            }}
-          >
-            {label}
-          </button>
+      {/* Side-by-side cards with annotations below */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 28px' }}>
+        {/* Row 1: labels */}
+        {[
+          { label: 'Naive label: value', color: '#EF4444' },
+          { label: 'Hierarchy-aware', color: '#22C55E' },
+        ].map(({ label, color }) => (
+          <div key={label} style={{ marginBottom: '12px' }}>
+            <span style={{
+              fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em',
+              padding: '3px 10px', borderRadius: '4px',
+              background: `${color}18`, color,
+              textTransform: 'uppercase',
+            }}>
+              {label}
+            </span>
+          </div>
         ))}
-      </div>
 
-      {/* Order card comparison */}
-      <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap', alignItems: 'flex-start', marginBottom: '40px' }}>
-        {/* The card */}
-        <div style={{ flex: '1', minWidth: '260px', maxWidth: '320px' }}>
-          {isDesigned ? <DesignedOrderCard /> : <NaiveOrderCard />}
+        {/* Row 2: cards — flex column so style={{ flex:1 }} makes them fill equal height */}
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <NaiveOrderCard style={{ flex: 1 }} />
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <DesignedOrderCard style={{ flex: 1 }} />
         </div>
 
-        {/* Annotation */}
-        <div style={{ flex: '1.2', minWidth: '240px' }}>
-          {isDesigned ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {[
-                { icon: '👤', text: 'Name is the primary data — large and bold. Everything else orbits it.' },
-                { icon: '📧', text: 'janedoe@example.com needs no label. Its format identifies it.' },
-                { icon: '📦', text: '"Shipped" is a colored badge — status reads without the word "Status:".' },
-                { icon: '💰', text: '$89.97 is large. Format = price. No "Total:" needed.' },
-                { icon: '🏷️', text: '"12 left in stock" bakes the label into the value. Cleaner and more specific.' },
-              ].map(({ icon, text }) => (
-                <div key={text} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-                  <span style={{ fontSize: '16px', lineHeight: 1 }}>{icon}</span>
-                  <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>{text}</p>
-                </div>
-              ))}
+        {/* Row 3: shared annotations spanning both columns */}
+        <div style={{ gridColumn: '1 / -1', marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '7px' }}>
+          {notes.map((text, i) => (
+            <div key={i} style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-secondary)', opacity: 0.5, flexShrink: 0, minWidth: '16px' }}>{i + 1}</span>
+              <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{text}</p>
             </div>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {[
-                { icon: '⚠️', text: 'Every row is the same size and weight — the eye doesn\'t know where to start.' },
-                { icon: '⚠️', text: '"Email:", "Phone:" — these labels are redundant. The format already tells you.' },
-                { icon: '⚠️', text: '"Status: Shipped" — the label adds no information the value doesn\'t already carry.' },
-                { icon: '⚠️', text: '"Total: $89.97" — $89.97 is obviously a price. The label is just noise.' },
-                { icon: '⚠️', text: '"In stock: 12" — this can be rewritten as "12 left in stock" with no label at all.' },
-              ].map(({ icon, text }) => (
-                <div key={text} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-                  <span style={{ fontSize: '16px', lineHeight: 1 }}>{icon}</span>
-                  <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>{text}</p>
-                </div>
-              ))}
-            </div>
-          )}
+          ))}
         </div>
       </div>
 
-      {/* Embed clarification in the value — before/after examples */}
+      {/* Embed clarification in the value, before/after examples */}
       <div style={{
         borderTop: '1px solid var(--border)',
         paddingTop: '28px',
+        marginTop: '40px',
       }}>
         <p style={{ fontSize: '15px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '6px' }}>
-          When you do need clarification — embed it in the value
+          When you do need clarification, embed it in the value
         </p>
         <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '20px' }}>
           Sometimes the format alone isn't enough. Rather than prepending a label, weave the context into the value itself.
@@ -629,7 +745,7 @@ function DataLabelInsight() {
   )
 }
 
-function NaiveOrderCard() {
+function NaiveOrderCard({ style }) {
   const rows = [
     ['Customer', 'Jane Doe'],
     ['Email', 'janedoe@example.com'],
@@ -647,6 +763,7 @@ function NaiveOrderCard() {
       border: '1px solid #e5e7eb',
       borderRadius: '12px',
       padding: '20px',
+      ...style,
     }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
         {rows.map(([label, value]) => (
@@ -660,15 +777,16 @@ function NaiveOrderCard() {
   )
 }
 
-function DesignedOrderCard() {
+function DesignedOrderCard({ style }) {
   return (
     <div style={{
       background: '#ffffff',
       border: '1px solid #e5e7eb',
       borderRadius: '12px',
       padding: '20px',
+      ...style,
     }}>
-      {/* Primary — who */}
+      {/* Primary, who */}
       <div style={{ marginBottom: '16px', paddingBottom: '16px', borderBottom: '1px solid #f3f4f6' }}>
         <p style={{ fontSize: '18px', fontWeight: '800', color: '#111827', letterSpacing: '-0.01em', marginBottom: '2px' }}>Jane Doe</p>
         <p style={{ fontSize: '13px', color: '#6b7280', marginBottom: '1px' }}>janedoe@example.com</p>
@@ -685,7 +803,7 @@ function DesignedOrderCard() {
         </span>
       </div>
 
-      {/* Price — hero data */}
+      {/* Price, hero data */}
       <div style={{ marginBottom: '14px' }}>
         <span style={{ fontSize: '28px', fontWeight: '800', color: '#111827', letterSpacing: '-0.02em' }}>$89.97</span>
         <span style={{ fontSize: '13px', color: '#9ca3af', marginLeft: '6px' }}>· 3 items</span>
@@ -707,21 +825,24 @@ export default function Hierarchy() {
       hero={
         <div style={{ textAlign: 'center', padding: '24px 0' }}>
           <h1 style={{
-            fontSize: 'clamp(32px, 5vw, 56px)',
-            fontWeight: '900',
-            lineHeight: 1.1,
-            letterSpacing: '-0.03em',
-            marginBottom: '16px',
+            fontFamily: 'var(--font-display)',
+            fontSize: 'clamp(36px, 5.5vw, 64px)',
+            fontWeight: '700',
+            fontStyle: 'italic',
+            lineHeight: 1.05,
+            letterSpacing: '-0.02em',
+            marginBottom: '20px',
+            color: 'var(--text-primary)',
           }}>
             <span className="gradient-text">Hierarchy</span> tells the user<br />
             what to look at first, second, and last.
           </h1>
-          <p style={{ fontSize: '18px', color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto' }}>
-            Without visual hierarchy, everything competes for attention — which means nothing wins.
+          <p style={{ color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto' }}>
+            Without visual hierarchy, everything competes for attention, which means nothing wins.
           </p>
         </div>
       }
-insight={<><PricingComparison /><FontWeightVsSize /><ContrastOnBackground /><DataLabelInsight /></>}
+insight={<><PricingComparison /><FontWeightVsSize /><ContrastOnBackground /><ContrastWeightInsight /><DataLabelInsight /></>}
     />
   )
 }

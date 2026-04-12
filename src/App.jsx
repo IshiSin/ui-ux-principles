@@ -6,8 +6,6 @@ import TopBar from './components/layout/TopBar'
 
 const ChapterPage = lazy(() => import('./pages/ChapterPage'))
 const FlowLabPage = lazy(() => import('./pages/FlowLabPage'))
-const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'))
-const PrincipleMapPage = lazy(() => import('./pages/PrincipleMapPage'))
 
 function PageSkeleton() {
   return (
@@ -30,7 +28,7 @@ function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [sidebarCollapsed] = useState(false)
   const location = useLocation()
-  const sidebarWidth = sidebarCollapsed ? 60 : 260
+  const sidebarWidth = sidebarCollapsed ? 52 : 248
 
   return (
     <div style={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
@@ -71,8 +69,6 @@ function AppLayout() {
                   <Route path="/" element={<Navigate to="/chapter/hierarchy" replace />} />
                   <Route path="/chapter/:slug" element={<ChapterPage />} />
                   <Route path="/flow/:slug" element={<FlowLabPage />} />
-                  <Route path="/case/:slug" element={<CaseStudyPage />} />
-                  <Route path="/map" element={<PrincipleMapPage />} />
                 </Routes>
               </motion.div>
             </AnimatePresence>

@@ -22,15 +22,15 @@ function FeedbackPlayground() {
   }
 
   return (
-    <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '32px' }}>
-      <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '24px' }}>
+    <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '44px' }}>
+      <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '32px' }}>
         Every action should have a visible reaction. Try these interactive feedback patterns:
       </p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '28px' }}>
         {/* Submit button with loading */}
-        <div style={{ padding: '20px', background: 'var(--bg-primary)', borderRadius: '12px' }}>
-          <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '12px', fontWeight: '600' }}>LOADING STATE</p>
+        <div style={{ padding: '28px', background: 'var(--bg-primary)', borderRadius: '12px' }}>
+          <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '16px', fontWeight: '600' }}>LOADING STATE</p>
           <motion.button
             onClick={handleSubmit}
             whileHover={{ scale: loading ? 1 : 1.02 }}
@@ -70,8 +70,8 @@ function FeedbackPlayground() {
         </div>
 
         {/* Like button */}
-        <div style={{ padding: '20px', background: 'var(--bg-primary)', borderRadius: '12px' }}>
-          <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '12px', fontWeight: '600' }}>TOGGLE FEEDBACK</p>
+        <div style={{ padding: '28px', background: 'var(--bg-primary)', borderRadius: '12px' }}>
+          <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '16px', fontWeight: '600' }}>TOGGLE FEEDBACK</p>
           <motion.button
             onClick={() => setLiked(!liked)}
             whileHover={{ scale: 1.05 }}
@@ -102,8 +102,8 @@ function FeedbackPlayground() {
         </div>
 
         {/* Progress */}
-        <div style={{ padding: '20px', background: 'var(--bg-primary)', borderRadius: '12px', gridColumn: '1 / -1' }}>
-          <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '12px', fontWeight: '600' }}>PROGRESS FEEDBACK</p>
+        <div style={{ padding: '28px', background: 'var(--bg-primary)', borderRadius: '12px', gridColumn: '1 / -1' }}>
+          <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '16px', fontWeight: '600' }}>PROGRESS FEEDBACK</p>
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
             <input
               type="range"
@@ -132,7 +132,7 @@ function FeedbackPlayground() {
 }
 
 const feedbackAnnotations = [
-  { id: 'hover', x: 3, y: 10, width: 45, height: 30, title: 'Hover State', description: 'Buttons change color or scale on hover — confirms they\'re interactive before the user commits to clicking.' },
+  { id: 'hover', x: 3, y: 10, width: 45, height: 30, title: 'Hover State', description: 'Buttons change color or scale on hover, confirms they\'re interactive before the user commits to clicking.' },
   { id: 'active', x: 3, y: 55, width: 45, height: 30, title: 'Active/Pressed State', description: 'Visual press effect (scale down) confirms the click registered. Without this, users double-click.' },
 ]
 
@@ -182,7 +182,7 @@ export default function VisualFeedback() {
           <h1 style={{ fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: '900', lineHeight: 1.1, letterSpacing: '-0.03em', marginBottom: '16px' }}>
             Every action needs a<br /><span className="gradient-text">visible reaction.</span>
           </h1>
-          <p style={{ fontSize: '18px', color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto' }}>
+          <p style={{ color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto' }}>
             Visual feedback turns a static interface into a conversation. Without it, users feel lost.
           </p>
         </div>

@@ -17,7 +17,7 @@ export default function GoodBadToggle({
         display: 'flex',
         alignItems: 'center',
         gap: '4px',
-        marginBottom: '20px',
+        marginBottom: '28px',
         background: 'var(--bg-card)',
         border: '1px solid var(--border)',
         borderRadius: 'var(--radius-md)',

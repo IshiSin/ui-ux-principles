@@ -28,7 +28,7 @@ const fontCategories = [
       'Developer tools and CLIs',
       'Very small sizes (under 14px on screen)',
     ],
-    tip: 'Serif fonts have small decorative strokes ("serifs") at the ends of letterforms. They slow the eye slightly — which is actually good for sustained reading. On screen, prefer modern optical serifs like Merriweather or Lora over old print serifs like Times New Roman.',
+    tip: 'Serif fonts have small decorative strokes ("serifs") at the ends of letterforms. They slow the eye slightly, which is actually good for sustained reading. On screen, prefer modern optical serifs like Merriweather or Lora over old print serifs like Times New Roman.',
   },
   {
     id: 'sans',
@@ -39,7 +39,7 @@ const fontCategories = [
     accent: '#6366F1',
     examples: ['Inter', 'DM Sans', 'Plus Jakarta Sans', 'Roboto', 'SF Pro'],
     use: [
-      'Product and app UI — the default choice',
+      'Product and app UI, the default choice',
       'Dashboards, SaaS, and data-heavy interfaces',
       'Body text on screens of any size',
       'Startups and tech-forward brands',
@@ -49,7 +49,7 @@ const fontCategories = [
       'Luxury brands wanting gravitas (serif works better)',
       'Any context requiring strong brand differentiation (sans can feel generic)',
     ],
-    tip: 'Sans-serifs are the workhorse of digital design. Inter is essentially the default — but that\'s also its weakness. If your brand needs a distinct voice, consider a characterful sans like Plus Jakarta Sans or DM Sans, which have subtle personality while staying highly legible.',
+    tip: 'Sans-serifs are the workhorse of digital design. Inter is essentially the default, but that\'s also its weakness. If your brand needs a distinct voice, consider a characterful sans like Plus Jakarta Sans or DM Sans, which have subtle personality while staying highly legible.',
   },
   {
     id: 'mono',
@@ -71,7 +71,7 @@ const fontCategories = [
       'Small UI labels (poor readability)',
       'Paragraph text in marketing material',
     ],
-    tip: 'Every character in a monospace font takes equal width. This is essential for code alignment. As a design choice outside of code, it signals precision and technicality. JetBrains Mono and Geist Mono are modern choices with ligatures — Courier is what you use when you want to evoke a typewriter, not a terminal.',
+    tip: 'Every character in a monospace font takes equal width. This is essential for code alignment. As a design choice outside of code, it signals precision and technicality. JetBrains Mono and Geist Mono are modern choices with ligatures, Courier is what you use when you want to evoke a typewriter, not a terminal.',
   },
   {
     id: 'display',
@@ -88,12 +88,12 @@ const fontCategories = [
       'Pull quotes and editorial callouts',
     ],
     avoid: [
-      'Body text — they become unreadable at paragraph length',
+      'Body text, they become unreadable at paragraph length',
       'Any size under ~24px',
       'UI navigation, buttons, or labels',
       'Contexts needing warmth or approachability',
     ],
-    tip: 'Display fonts are designed to be seen at large sizes — they often break down at small ones. Use them for a single headline statement, then switch to a neutral sans for everything else. The contrast between an expressive display font and a clean body font is itself a design technique.',
+    tip: 'Display fonts are designed to be seen at large sizes, they often break down at small ones. Use them for a single headline statement, then switch to a neutral sans for everything else. The contrast between an expressive display font and a clean body font is itself a design technique.',
   },
   {
     id: 'script',
@@ -110,12 +110,12 @@ const fontCategories = [
       'Artisan, handmade, and boutique brand identities',
     ],
     avoid: [
-      'Body text — illegible at reading length',
+      'Body text, illegible at reading length',
       'UI labels, buttons, and navigation',
       'Anything under ~24px',
       'B2B, enterprise, or technical products',
     ],
-    tip: 'Script fonts are the most misused category. They signal personality and handcraft beautifully — but only as a single moment of expression. Never set more than a few words. If you\'re tempted to use script for body text, choose an elegant italic serif instead.',
+    tip: 'Script fonts are the most misused category. They signal personality and handcraft beautifully, but only as a single moment of expression. Never set more than a few words. If you\'re tempted to use script for body text, choose an elegant italic serif instead.',
   },
 ]
 
@@ -127,7 +127,7 @@ const useCases = [
     body: 'Inter 400/500',
     pairingNote: 'Same font, different weights',
     accent: '#6366F1',
-    rationale: 'Clarity over personality. Inter is already used by Figma, Vercel, Linear. Vary weight (400 body, 700 headings) rather than switching typefaces — it\'s simpler and just as effective.',
+    rationale: 'Clarity over personality. Inter is already used by Figma, Vercel, Linear. Vary weight (400 body, 700 headings) rather than switching typefaces, it\'s simpler and just as effective.',
   },
   {
     context: 'Editorial / Blog',
@@ -145,7 +145,7 @@ const useCases = [
     body: 'Inter or Roboto 400',
     pairingNote: 'Sans + Sans',
     accent: '#22C55E',
-    rationale: 'Product names and prices need to be scannable instantly. Avoid anything with strong personality — shoppers are focused on the product, not the typography.',
+    rationale: 'Product names and prices need to be scannable instantly. Avoid anything with strong personality, shoppers are focused on the product, not the typography.',
   },
   {
     context: 'Developer Tool',
@@ -154,7 +154,7 @@ const useCases = [
     body: 'Inter 400 + JetBrains Mono for code',
     pairingNote: 'Sans + Monospace',
     accent: '#22C55E',
-    rationale: 'Clean sans for all UI chrome, monospace only for actual code blocks. Never use serif in a dev tool — it signals the wrong era and aesthetic.',
+    rationale: 'Clean sans for all UI chrome, monospace only for actual code blocks. Never use serif in a dev tool, it signals the wrong era and aesthetic.',
   },
   {
     context: 'Luxury Brand',
@@ -172,17 +172,17 @@ const useCases = [
     body: 'Inter or DM Sans',
     pairingNote: 'Display + Sans',
     accent: '#EF4444',
-    rationale: 'Go bold and punchy for the hero headline — display fonts grab attention. Then switch immediately to a neutral, readable sans for all body copy. The contrast is the design.',
+    rationale: 'Go bold and punchy for the hero headline, display fonts grab attention. Then switch immediately to a neutral, readable sans for all body copy. The contrast is the design.',
   },
 ]
 
 const quickRules = [
-  { rule: 'Limit yourself to 2 typefaces max per project', why: 'More than 2 creates visual noise without adding hierarchy — use weight, size, and style instead.' },
+  { rule: 'Limit yourself to 2 typefaces max per project', why: 'More than 2 creates visual noise without adding hierarchy, use weight, size, and style instead.' },
   { rule: 'Never set body text in a display font', why: 'Display fonts sacrifice readability for impact. Comfortable body reading needs consistent x-height and open letterforms.' },
   { rule: 'Match font personality to brand personality', why: 'A playful script on a law firm\'s site breaks trust. A bland system sans on a luxury brand feels cheap. The font is part of the message.' },
   { rule: 'Test at the actual size it will be rendered', why: 'Fonts behave differently at 12px vs 48px. Some faces that look elegant at display size become muddy or cramped at small sizes.' },
   { rule: 'Weight contrast beats font-family contrast', why: 'A heading in Inter 800 next to body in Inter 400 reads more clearly than two different typefaces at the same weight.' },
-  { rule: 'Prefer variable fonts for performance', why: 'Variable fonts ship all weights and styles in one file. Inter, Roboto, and DM Sans all have variable font versions — use them.' },
+  { rule: 'Prefer variable fonts for performance', why: 'Variable fonts ship all weights and styles in one file. Inter, Roboto, and DM Sans all have variable font versions, use them.' },
 ]
 
 // ─── FontCategoryCard ────────────────────────────────────────────────────────
@@ -195,7 +195,7 @@ function FontCategoryCard({ cat, active, onClick }) {
         background: active ? `rgba(${hexToRgb(cat.accent)}, 0.08)` : 'var(--bg-card)',
         border: `1px solid ${active ? cat.accent : 'var(--border)'}`,
         borderRadius: 'var(--radius-lg)',
-        padding: '20px',
+        padding: '28px',
         cursor: 'pointer',
         textAlign: 'left',
         transition: 'all 0.2s ease',
@@ -288,12 +288,12 @@ function FontGuide() {
           background: 'var(--bg-card)',
           border: `1px solid ${cat.accent}40`,
           borderRadius: 'var(--radius-lg)',
-          padding: '32px',
-          marginBottom: '24px',
+          padding: '44px',
+          marginBottom: '32px',
         }}
       >
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
-          {/* Left — examples + specimen */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '44px' }}>
+          {/* Left, examples + specimen */}
           <div>
             <p style={{ fontSize: '11px', fontWeight: '700', letterSpacing: '0.1em', color: cat.accent, textTransform: 'uppercase', marginBottom: '16px' }}>
               Type Specimen
@@ -301,8 +301,8 @@ function FontGuide() {
             <div style={{
               background: 'rgba(0,0,0,0.2)',
               borderRadius: '12px',
-              padding: '24px',
-              marginBottom: '20px',
+              padding: '32px',
+              marginBottom: '28px',
             }}>
               <div style={{ ...cat.style, fontSize: '36px', fontWeight: '700', color: 'var(--text-primary)', lineHeight: 1.1, marginBottom: '12px' }}>
                 The quick brown fox
@@ -332,7 +332,7 @@ function FontGuide() {
             </div>
           </div>
 
-          {/* Right — use / avoid + tip */}
+          {/* Right, use / avoid + tip */}
           <div>
             <div style={{ marginBottom: '20px' }}>
               <p style={{ fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', color: '#22C55E', textTransform: 'uppercase', marginBottom: '10px' }}>
@@ -364,9 +364,9 @@ function FontGuide() {
               background: `rgba(${hexToRgb(cat.accent)}, 0.06)`,
               border: `1px solid ${cat.accent}30`,
               borderRadius: '10px',
-              padding: '16px',
+              padding: '24px',
             }}>
-              <p style={{ fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', color: cat.accent, textTransform: 'uppercase', marginBottom: '8px' }}>
+              <p style={{ fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', color: cat.accent, textTransform: 'uppercase', marginBottom: '10px' }}>
                 Designer's note
               </p>
               <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0 }}>
@@ -386,7 +386,7 @@ function FontGuide() {
           What to use for your project
         </h2>
         <p style={{ fontSize: '15px', color: 'var(--text-secondary)', marginBottom: '24px', lineHeight: 1.6 }}>
-          Font selection isn't just about aesthetics — it's about matching the emotional register of your product. Here's the right call for common design contexts.
+          Font selection isn't just about aesthetics, it's about matching the emotional register of your product. Here's the right call for common design contexts.
         </p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
           {useCases.map(uc => (
@@ -394,18 +394,18 @@ function FontGuide() {
               background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               borderRadius: 'var(--radius-lg)',
-              padding: '24px',
+              padding: '32px',
               transition: 'border-color 0.2s ease',
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
                 <span style={{ fontSize: '20px' }}>{uc.icon}</span>
                 <div>
                   <p style={{ fontSize: '13px', fontWeight: '700', color: 'var(--text-primary)', margin: 0 }}>{uc.context}</p>
                   <p style={{ fontSize: '11px', color: uc.accent, fontWeight: '600', margin: 0 }}>{uc.pairingNote}</p>
                 </div>
               </div>
-              <div style={{ marginBottom: '14px' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '64px 1fr', gap: '6px 12px', alignItems: 'baseline' }}>
+              <div style={{ marginBottom: '20px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '64px 1fr', gap: '8px 16px', alignItems: 'baseline' }}>
                   <span style={{ fontSize: '10px', fontWeight: '700', letterSpacing: '0.08em', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>Heading</span>
                   <span style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-primary)' }}>{uc.heading}</span>
                   <span style={{ fontSize: '10px', fontWeight: '700', letterSpacing: '0.08em', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>Body</span>
@@ -438,7 +438,7 @@ function FontGuide() {
               background: 'var(--bg-card)',
               border: '1px solid var(--border)',
               borderRadius: '12px',
-              padding: '20px',
+              padding: '28px',
             }}>
               <div style={{
                 width: '32px',
@@ -473,14 +473,14 @@ const fontPairings = [
     label: 'Serif + Sans',
     heading: 'Georgia, serif',
     body: 'Inter, sans-serif',
-    desc: 'Classic editorial pairing — trustworthy headings, clean body'
+    desc: 'Classic editorial pairing, trustworthy headings, clean body'
   },
   {
     id: 'sans-sans',
     label: 'Sans + Sans',
     heading: "'Inter', sans-serif",
     body: 'Inter, sans-serif',
-    desc: 'Modern, minimal — vary weight to create contrast'
+    desc: 'Modern, minimal, vary weight to create contrast'
   },
   {
     id: 'mono-sans',
@@ -517,10 +517,10 @@ function TypographyPlayground() {
     }}>
       {/* Font pairing buttons */}
       <div style={{
-        padding: '20px 24px',
+        padding: '28px 36px',
         borderBottom: '1px solid var(--border)',
         display: 'flex',
-        gap: '8px',
+        gap: '10px',
         flexWrap: 'wrap',
       }}>
         {fontPairings.map(p => (
@@ -545,7 +545,7 @@ function TypographyPlayground() {
       </div>
 
       {/* Preview */}
-      <div style={{ padding: '32px 24px', background: 'rgba(255,255,255,0.02)', overflowX: 'auto' }}>
+      <div style={{ padding: '44px 36px', background: 'rgba(255,255,255,0.02)', overflowX: 'auto' }}>
         <div style={{ maxWidth: `${paraWidth}px`, margin: '0 auto', transition: 'max-width 0.15s ease', position: 'relative' }}>
           {/* Width indicator */}
           <div style={{
@@ -594,13 +594,13 @@ function TypographyPlayground() {
             letterSpacing: `${letterSpacing * 0.5}em`,
             transition: 'all 0.15s ease',
           }}>
-            Good typography enhances comprehension and creates mood. The best typography is nearly invisible — readers absorb the content without noticing the letters.
+            Good typography enhances comprehension and creates mood. The best typography is nearly invisible, readers absorb the content without noticing the letters.
           </p>
         </div>
       </div>
 
       {/* Sliders */}
-      <div style={{ padding: '24px', borderTop: '1px solid var(--border)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 24px' }}>
+      <div style={{ padding: '32px 36px', borderTop: '1px solid var(--border)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 32px' }}>
         <div>
           <label style={{ fontSize: '13px', color: 'var(--text-secondary)', fontWeight: '500', display: 'block', marginBottom: '8px' }}>
             Line height
@@ -667,10 +667,10 @@ function MediumMock() {
         </div>
       </div>
       <p style={{ fontFamily: 'Georgia, serif', fontSize: '20px', color: '#333', lineHeight: 1.7, marginBottom: '20px' }}>
-        Most designers learn color theory, layout, and spacing — but typography is often treated as an afterthought. That's a mistake.
+        Most designers learn color theory, layout, and spacing, but typography is often treated as an afterthought. That's a mistake.
       </p>
       <p style={{ fontSize: '16px', color: '#555', lineHeight: 1.75, maxWidth: '620px' }}>
-        When typography is wrong, readers struggle without knowing why. The right typeface at the right size creates trust, sets mood, and guides the eye — all without being noticed.
+        When typography is wrong, readers struggle without knowing why. The right typeface at the right size creates trust, sets mood, and guides the eye, all without being noticed.
       </p>
     </div>
   )
@@ -685,8 +685,8 @@ export default function Typography() {
           <h1 style={{ fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: '900', lineHeight: 1.1, letterSpacing: '-0.03em', marginBottom: '16px' }}>
             <span className="gradient-text">Typography</span> is the invisible<br />architecture of reading.
           </h1>
-          <p style={{ fontSize: '18px', color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto' }}>
-            The best typography goes unnoticed — but its absence is immediately felt.
+          <p style={{ color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto' }}>
+            The best typography goes unnoticed, but its absence is immediately felt.
           </p>
         </div>
       }
@@ -708,7 +708,7 @@ export default function Typography() {
               <div style={{ background: '#1a1030', borderRadius: '12px', padding: '32px', maxWidth: '480px', border: '1px solid rgba(124,58,237,0.3)' }}>
                 <p style={{ fontFamily: 'Georgia, serif', fontSize: '26px', fontWeight: '700', color: '#F0F0F5', lineHeight: 1.2, marginBottom: '14px', letterSpacing: '-0.01em' }}>The Blog Post Title</p>
                 <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '16px', color: 'rgba(255,255,255,0.65)', lineHeight: 1.75, maxWidth: '400px' }}>
-                  Carefully chosen type at comfortable sizes, with generous line-height and an optimal paragraph width. The reader doesn't notice — they just enjoy the content.
+                  Carefully chosen type at comfortable sizes, with generous line-height and an optimal paragraph width. The reader doesn't notice, they just enjoy the content.
                 </p>
               </div>
             </div>
@@ -719,7 +719,7 @@ export default function Typography() {
       }
     />
 
-    {/* Font Guide — detailed reference section below main chapter */}
+    {/* Font Guide, detailed reference section below main chapter */}
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -743,7 +743,7 @@ export default function Typography() {
           Choosing the right font
         </h2>
         <p style={{ fontSize: '16px', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
-          Every typeface carries a personality. Serif feels trusted. Sans-serif feels clean. Monospace feels precise. Picking the wrong one is like wearing a suit to the beach — technically clothing, but completely wrong for the context.
+          Every typeface carries a personality. Serif feels trusted. Sans-serif feels clean. Monospace feels precise. Picking the wrong one is like wearing a suit to the beach, technically clothing, but completely wrong for the context.
         </p>
       </div>
       <FontGuide />

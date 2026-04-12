@@ -3,9 +3,9 @@ import GoodBadToggle from '../shared/GoodBadToggle'
 import PrincipleTag from '../shared/PrincipleTag'
 
 const annotations = [
-  { id: 'album', x: 3, y: 5, width: 55, height: 55, title: 'Album Art Dominance', description: 'The album art fills nearly the entire screen when playing. Color Theory and visual hierarchy in action — the art sets the mood.' },
+  { id: 'album', x: 3, y: 5, width: 55, height: 55, title: 'Album Art Dominance', description: 'The album art fills nearly the entire screen when playing. Color Theory and visual hierarchy in action, the art sets the mood.' },
   { id: 'controls', x: 3, y: 65, width: 94, height: 28, title: 'Minimal Controls', description: 'Only 5 essential controls at the bottom. Every non-essential element is hidden. Repetition and alignment make these instinctive.' },
-  { id: 'progress', x: 3, y: 55, width: 94, height: 8, title: 'Progress Bar', description: 'Thin but visible progress indicator. Real-time visual feedback as music plays — users always know where they are in the song.' },
+  { id: 'progress', x: 3, y: 55, width: 94, height: 8, title: 'Progress Bar', description: 'Thin but visible progress indicator. Real-time visual feedback as music plays, users always know where they are in the song.' },
 ]
 
 function SpotifyPlayerMock() {
@@ -67,8 +67,8 @@ function SpotifyPlayerMock() {
 
 function BadSpotifyMock() {
   return (
-    <div style={{ background: '#121212', borderRadius: '8px', padding: '16px' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '60px 1fr', gap: '8px', alignItems: 'center', marginBottom: '8px' }}>
+    <div style={{ background: '#121212', borderRadius: '8px', padding: '28px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '60px 1fr', gap: '14px', alignItems: 'center', marginBottom: '16px' }}>
         <div style={{ width: '60px', height: '60px', background: '#333', borderRadius: '4px' }} />
         <div>
           <p style={{ fontSize: '12px', color: '#fff', marginBottom: '2px' }}>Song Name</p>
@@ -91,8 +91,8 @@ function BadSpotifyMock() {
 
 export default function Spotify() {
   return (
-    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '48px 32px 80px' }}>
-      <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '60px 36px 100px' }}>
+      <div style={{ textAlign: 'center', marginBottom: '64px' }}>
         <p style={{ fontSize: '11px', fontWeight: '700', letterSpacing: '0.1em', color: 'var(--accent-start)', textTransform: 'uppercase', marginBottom: '12px' }}>Case Study</p>
         <h1 style={{ fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: '900', lineHeight: 1.1, letterSpacing: '-0.03em', marginBottom: '16px' }}>Spotify</h1>
         <p style={{ fontSize: '20px', color: 'var(--text-secondary)', maxWidth: '560px', margin: '0 auto', lineHeight: 1.5 }}>
@@ -100,7 +100,7 @@ export default function Spotify() {
         </p>
       </div>
 
-      <div style={{ marginBottom: '48px' }}>
+      <div style={{ marginBottom: '64px' }}>
         <AnnotationOverlay annotations={annotations}>
           <SpotifyPlayerMock />
         </AnnotationOverlay>
@@ -109,11 +109,11 @@ export default function Spotify() {
         </p>
       </div>
 
-      <div style={{ marginBottom: '48px' }}>
+      <div style={{ marginBottom: '64px' }}>
         <p style={{ fontSize: '10px', fontWeight: '700', letterSpacing: '0.12em', color: 'var(--accent-start)', textTransform: 'uppercase', marginBottom: '16px' }}>What If Bad</p>
         <GoodBadToggle
-          bad={<div style={{ padding: '16px' }}><BadSpotifyMock /></div>}
-          good={<div style={{ padding: '16px' }}><SpotifyPlayerMock /></div>}
+          bad={<div style={{ padding: '28px' }}><BadSpotifyMock /></div>}
+          good={<div style={{ padding: '28px' }}><SpotifyPlayerMock /></div>}
           badLabel="Feature Overload"
           goodLabel="Focused Player"
         />

@@ -19,10 +19,10 @@ function WhiteSpacePlayground() {
   const bodyFontSize = Math.round(lerp(12, 18, t))
 
   const label = density < 30
-    ? 'Too cramped — hard to breathe'
+    ? 'Too cramped, hard to breathe'
     : density > 75
-    ? 'Too airy — feels disconnected'
-    : 'Just right — comfortable to read'
+    ? 'Too airy, feels disconnected'
+    : 'Just right, comfortable to read'
 
   const labelColor = density < 30 || density > 75 ? 'var(--warning)' : 'var(--success)'
 
@@ -33,7 +33,7 @@ function WhiteSpacePlayground() {
       borderRadius: 'var(--radius-lg)',
       overflow: 'hidden',
     }}>
-      <div style={{ padding: '24px', borderBottom: '1px solid var(--border)' }}>
+      <div style={{ padding: '36px', borderBottom: '1px solid var(--border)' }}>
         <InteractiveSlider
           label="White space density"
           min={0}
@@ -86,7 +86,7 @@ function WhiteSpacePlayground() {
           lineHeight,
           marginBottom: `${gap}px`,
         }}>
-          White space isn't wasted space — it's the breathing room that makes content readable and interfaces feel premium.
+          White space isn't wasted space, it's the breathing room that makes content readable and interfaces feel premium.
         </p>
         <p style={{
           fontSize: `${bodyFontSize}px`,
@@ -198,7 +198,7 @@ const googleAnnotations = [
     id: 'emptyspace',
     x: 2, y: 10, width: 96, height: 30,
     title: 'Strategic Empty Space',
-    description: 'Half the page is deliberately empty. This isn\'t wasted space — it signals confidence and focuses the user\'s task.'
+    description: 'Half the page is deliberately empty. This isn\'t wasted space, it signals confidence and focuses the user\'s task.'
   },
   {
     id: 'chrome',
@@ -297,10 +297,10 @@ export default function WhiteSpace() {
             letterSpacing: '-0.03em',
             marginBottom: '16px',
           }}>
-            White space is not empty space —<br />
+            White space is not empty space -<br />
             it's <span className="gradient-text">breathing room.</span>
           </h1>
-          <p style={{ fontSize: '18px', color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto' }}>
+          <p style={{ color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto' }}>
             The space between elements is just as important as the elements themselves.
           </p>
         </div>

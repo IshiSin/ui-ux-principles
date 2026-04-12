@@ -4,8 +4,8 @@ import PrincipleTag from '../shared/PrincipleTag'
 
 const annotations = [
   { id: 'categories', x: 3, y: 5, width: 94, height: 22, title: 'Category Chips', description: 'Horizontal scroll chips let users jump to food category instantly. Proximity groups them; repetition makes them scannable.' },
-  { id: 'card', x: 3, y: 32, width: 60, height: 55, title: 'Restaurant Card', description: 'Photo + name + rating + time — all the information needed to decide. Visual hierarchy: photo → name → rating → ETA.' },
-  { id: 'badge', x: 65, y: 32, width: 30, height: 18, title: 'Offer Badge', description: 'Bright color badge draws the eye. The urgency/discount creates a visual anchor — Gestalt figure-ground principle.' },
+  { id: 'card', x: 3, y: 32, width: 60, height: 55, title: 'Restaurant Card', description: 'Photo + name + rating + time, all the information needed to decide. Visual hierarchy: photo → name → rating → ETA.' },
+  { id: 'badge', x: 65, y: 32, width: 30, height: 18, title: 'Offer Badge', description: 'Bright color badge draws the eye. The urgency/discount creates a visual anchor, Gestalt figure-ground principle.' },
 ]
 
 function ZomatoMock() {
@@ -18,8 +18,8 @@ function ZomatoMock() {
   return (
     <div style={{ background: '#f5f5f5', borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
       {/* Header */}
-      <div style={{ background: 'white', padding: '16px' }}>
-        <p style={{ fontSize: '18px', fontWeight: '800', color: '#282c3f', marginBottom: '4px' }}>Good morning, Ishi!</p>
+      <div style={{ background: 'white', padding: '20px' }}>
+        <p style={{ fontSize: '18px', fontWeight: '800', color: '#282c3f', marginBottom: '6px' }}>Good morning, Ishi!</p>
         <p style={{ fontSize: '14px', color: '#93959f' }}>📍 Bandra West, Mumbai</p>
       </div>
 
@@ -32,7 +32,7 @@ function ZomatoMock() {
       </div>
 
       {/* Categories */}
-      <div style={{ background: 'white', padding: '16px', marginBottom: '8px' }}>
+      <div style={{ background: 'white', padding: '20px', marginBottom: '8px' }}>
         <div style={{ display: 'flex', gap: '10px', overflowX: 'auto', paddingBottom: '4px' }}>
           {categories.map(cat => (
             <div key={cat} style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', cursor: 'pointer' }}>
@@ -74,8 +74,8 @@ function ZomatoMock() {
 
 export default function ZomatoSwiggy() {
   return (
-    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '48px 32px 80px' }}>
-      <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '60px 36px 100px' }}>
+      <div style={{ textAlign: 'center', marginBottom: '64px' }}>
         <p style={{ fontSize: '11px', fontWeight: '700', letterSpacing: '0.1em', color: 'var(--accent-start)', textTransform: 'uppercase', marginBottom: '12px' }}>Case Study</p>
         <h1 style={{ fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: '900', lineHeight: 1.1, letterSpacing: '-0.03em', marginBottom: '16px' }}>Zomato / Swiggy</h1>
         <p style={{ fontSize: '20px', color: 'var(--text-secondary)', maxWidth: '560px', margin: '0 auto', lineHeight: 1.5 }}>
@@ -83,7 +83,7 @@ export default function ZomatoSwiggy() {
         </p>
       </div>
 
-      <div style={{ marginBottom: '48px' }}>
+      <div style={{ marginBottom: '64px' }}>
         <AnnotationOverlay annotations={annotations}>
           <ZomatoMock />
         </AnnotationOverlay>
@@ -92,12 +92,12 @@ export default function ZomatoSwiggy() {
         </p>
       </div>
 
-      <div style={{ marginBottom: '48px' }}>
+      <div style={{ marginBottom: '64px' }}>
         <p style={{ fontSize: '10px', fontWeight: '700', letterSpacing: '0.12em', color: 'var(--accent-start)', textTransform: 'uppercase', marginBottom: '16px' }}>What If Bad</p>
         <GoodBadToggle
           bad={
             <div style={{ padding: '16px' }}>
-              <div style={{ background: '#f5f5f5', borderRadius: '8px', padding: '12px', maxHeight: '280px', overflow: 'auto' }}>
+              <div style={{ background: '#f5f5f5', borderRadius: '8px', padding: '24px', maxHeight: '280px', overflow: 'auto' }}>
                 <p style={{ fontSize: '10px', color: '#333', marginBottom: '8px', fontWeight: '700' }}>RESTAURANTS NEAR YOU (showing 1-50 of 2,847 results) | Sort: Default | Filter: All | Distance: All | Rating: All | Price: All | Cuisine: All | Offers: All | Time: All | New: All</p>
                 {Array.from({ length: 8 }).map((_, i) => (
                   <div key={i} style={{ padding: '6px 0', borderBottom: '1px solid #ddd', fontSize: '11px', color: '#333' }}>
@@ -107,7 +107,7 @@ export default function ZomatoSwiggy() {
               </div>
             </div>
           }
-          good={<div style={{ padding: '16px' }}><ZomatoMock /></div>}
+          good={<div style={{ padding: '28px' }}><ZomatoMock /></div>}
           badLabel="Data Overload"
           goodLabel="Visual Discovery"
         />

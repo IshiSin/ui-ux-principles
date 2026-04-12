@@ -10,7 +10,7 @@ const annotations = [
 
 function GestaltMock() {
   return (
-    <div style={{ background: 'var(--bg-card)', borderRadius: 'var(--radius-lg)', padding: '32px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
+    <div style={{ background: 'var(--bg-card)', borderRadius: 'var(--radius-lg)', padding: '44px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '36px' }}>
       {/* Closure example */}
       <div style={{ textAlign: 'center' }}>
         <p style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '16px', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Closure</p>
@@ -42,7 +42,7 @@ function PlaceholderPlayground({ title }) {
     <div style={{ background: 'var(--bg-card)', border: '2px dashed var(--border)', borderRadius: 'var(--radius-lg)', padding: '48px 32px', textAlign: 'center' }}>
       <div style={{ fontSize: '32px', marginBottom: '12px' }}>🧠</div>
       <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>
-        <strong style={{ color: 'var(--text-primary)' }}>{title}</strong> — Interactive playground coming soon
+        <strong style={{ color: 'var(--text-primary)' }}>{title}</strong>, Interactive playground coming soon
       </p>
     </div>
   )
@@ -56,7 +56,7 @@ export default function GestaltPrinciples() {
           <h1 style={{ fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: '900', lineHeight: 1.1, letterSpacing: '-0.03em', marginBottom: '16px' }}>
             <span className="gradient-text">Gestalt</span> explains how<br />we see wholes, not parts.
           </h1>
-          <p style={{ fontSize: '18px', color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto' }}>
+          <p style={{ color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto' }}>
             The brain is wired to find patterns and create meaning. Design with the brain, not against it.
           </p>
         </div>
@@ -65,7 +65,7 @@ export default function GestaltPrinciples() {
       goodBad={
         <GoodBadToggle
           bad={
-            <div style={{ padding: '16px', background: 'var(--bg-card)', borderRadius: '12px' }}>
+            <div style={{ padding: '28px', background: 'var(--bg-card)', borderRadius: '12px' }}>
               <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '16px' }}>Navigation items scattered at random intervals:</p>
               <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
                 <span style={{ padding: '6px 12px', background: 'var(--accent-start)', borderRadius: '4px', color: 'white', fontSize: '13px' }}>Home</span>
@@ -77,8 +77,8 @@ export default function GestaltPrinciples() {
             </div>
           }
           good={
-            <div style={{ padding: '16px', background: 'var(--bg-card)', borderRadius: '12px' }}>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '16px' }}>Same items, consistent pattern — the group is immediately perceived:</p>
+            <div style={{ padding: '28px', background: 'var(--bg-card)', borderRadius: '12px' }}>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '16px' }}>Same items, consistent pattern, the group is immediately perceived:</p>
               <div style={{ display: 'flex', gap: '4px', alignItems: 'center', background: 'var(--bg-primary)', padding: '4px', borderRadius: '10px', width: 'fit-content' }}>
                 {['Home', 'About', 'Products', 'Blog', 'Contact'].map(item => (
                   <span key={item} style={{ padding: '7px 14px', color: 'var(--text-secondary)', fontSize: '13px', fontWeight: '500', borderRadius: '8px', cursor: 'pointer' }}>{item}</span>

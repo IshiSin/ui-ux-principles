@@ -5,7 +5,7 @@ import PrincipleTag from '../shared/PrincipleTag'
 const annotations = [
   { id: 'bubbles', x: 3, y: 10, width: 94, height: 50, title: 'Message Bubbles', description: 'Sent messages right-aligned (green), received left-aligned (white). Proximity and alignment create immediate L-R scanning pattern.' },
   { id: 'ticks', x: 60, y: 68, width: 30, height: 15, title: 'Delivery Ticks', description: '✓ sent, ✓✓ delivered, ✓✓ blue = read. Three states, one tiny icon. Visual feedback at its most economical.' },
-  { id: 'input', x: 3, y: 82, width: 94, height: 15, title: 'Input Bar', description: 'Always visible, always ready. The persistent input bar removes the need to search for where to type — proximity to content helps.' },
+  { id: 'input', x: 3, y: 82, width: 94, height: 15, title: 'Input Bar', description: 'Always visible, always ready. The persistent input bar removes the need to search for where to type, proximity to content helps.' },
 ]
 
 function WhatsAppMock() {
@@ -64,8 +64,8 @@ function WhatsAppMock() {
 
 export default function WhatsApp() {
   return (
-    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '48px 32px 80px' }}>
-      <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '60px 36px 100px' }}>
+      <div style={{ textAlign: 'center', marginBottom: '64px' }}>
         <p style={{ fontSize: '11px', fontWeight: '700', letterSpacing: '0.1em', color: 'var(--accent-start)', textTransform: 'uppercase', marginBottom: '12px' }}>Case Study</p>
         <h1 style={{ fontSize: 'clamp(28px, 4vw, 48px)', fontWeight: '900', lineHeight: 1.1, letterSpacing: '-0.03em', marginBottom: '16px' }}>WhatsApp</h1>
         <p style={{ fontSize: '20px', color: 'var(--text-secondary)', maxWidth: '560px', margin: '0 auto', lineHeight: 1.5 }}>
@@ -79,12 +79,12 @@ export default function WhatsApp() {
         </AnnotationOverlay>
       </div>
 
-      <div style={{ marginBottom: '48px' }}>
+      <div style={{ marginBottom: '64px' }}>
         <p style={{ fontSize: '10px', fontWeight: '700', letterSpacing: '0.12em', color: 'var(--accent-start)', textTransform: 'uppercase', marginBottom: '16px' }}>What If Bad</p>
         <GoodBadToggle
           bad={
             <div style={{ padding: '16px' }}>
-              <div style={{ background: '#0b141a', borderRadius: '8px', padding: '16px' }}>
+              <div style={{ background: '#0b141a', borderRadius: '8px', padding: '28px' }}>
                 {['You: Hey! 10:31 AM', 'Rohan: Yes amazing! 10:33 AM', 'You: love it 10:35 AM ✓✓'].map((msg, i) => (
                   <div key={i} style={{ fontSize: '13px', color: '#e9edef', padding: '6px 0', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>{msg}</div>
                 ))}

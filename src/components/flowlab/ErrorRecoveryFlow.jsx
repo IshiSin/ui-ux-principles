@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 
 function validateCard(value) {
   const clean = value.replace(/\s/g, '')
-  if (!/^\d+$/.test(clean) || clean.length < 16) return 'Invalid card number — check and retry'
+  if (!/^\d+$/.test(clean) || clean.length < 16) return 'Invalid card number, check and retry'
   // Luhn check
   let sum = 0
   for (let i = 0; i < clean.length; i++) {
@@ -11,7 +11,7 @@ function validateCard(value) {
     if (i % 2 === 1) { d *= 2; if (d > 9) d -= 9 }
     sum += d
   }
-  if (sum % 10 !== 0) return 'Invalid card number — check and retry'
+  if (sum % 10 !== 0) return 'Invalid card number, check and retry'
   return null
 }
 
@@ -24,7 +24,7 @@ function validateExpiry(value) {
   const month = parseInt(mm)
   const now = new Date()
   if (year < now.getFullYear() || (year === now.getFullYear() && month < now.getMonth() + 1)) {
-    return 'Card has expired — try another card'
+    return 'Card has expired, try another card'
   }
   return null
 }
@@ -50,9 +50,9 @@ function BadForm() {
   }
 
   return (
-    <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '24px' }}>
-      <h3 style={{ fontSize: '16px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '4px' }}>❌ Bad Error Handling</h3>
-      <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '20px' }}>Clears inputs, vague banner, no guidance</p>
+    <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '36px' }}>
+      <h3 style={{ fontSize: '16px', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '8px' }}>❌ Bad Error Handling</h3>
+      <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '28px' }}>Clears inputs, vague banner, no guidance</p>
 
       <AnimatePresence>
         {submitted && (
@@ -242,7 +242,7 @@ export default function ErrorRecoveryFlow() {
         <h1 style={{ fontSize: '28px', fontWeight: '900', color: 'var(--text-primary)', marginBottom: '8px' }}>Error & Recovery</h1>
         <p style={{ color: 'var(--text-secondary)', fontSize: '15px', maxWidth: '600px', lineHeight: 1.6 }}>
           The most instructive comparison in form design. Both forms have the same invalid data.
-          Try pressing "Pay" on each — watch how they respond differently.
+          Try pressing "Pay" on each, watch how they respond differently.
         </p>
       </div>
 

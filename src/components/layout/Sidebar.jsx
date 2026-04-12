@@ -4,91 +4,111 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   Layers, Circle, AlignLeft, Group, Copy, Maximize, Palette, Type, Zap, Brain,
   UserPlus, ShoppingCart, Search, AlertTriangle,
-  Globe, Music, Home, MessageCircle, Utensils,
-  Map, ChevronLeft, ChevronRight, Menu, X
+  ChevronLeft, ChevronRight
 } from 'lucide-react'
-import { chapters, flows, cases } from '../../data/chapters'
+import { chapters, flows } from '../../data/chapters'
 import useProgress from '../../store/useProgress'
 
 const iconMap = {
   Layers, Circle, AlignLeft, Group, Copy, Maximize, Palette, Type, Zap, Brain,
   UserPlus, ShoppingCart, Search, AlertTriangle,
-  Globe, Music, Home, MessageCircle, Utensils, Map
 }
 
 function NavItem({ icon, label, path, collapsed, isActive, isVisited }) {
   const navigate = useNavigate()
   const Icon = iconMap[icon] || Layers
+  const [hovered, setHovered] = useState(false)
 
   return (
-    <motion.button
+    <button
       onClick={() => navigate(path)}
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       style={{
         display: 'flex',
         alignItems: 'center',
-        gap: '10px',
+        gap: '9px',
         width: '100%',
-        padding: collapsed ? '10px 0' : '9px 12px',
+        padding: collapsed ? '9px 0' : '7px 10px',
         justifyContent: collapsed ? 'center' : 'flex-start',
-        borderRadius: 'var(--radius-md)',
-        background: isActive
-          ? 'linear-gradient(135deg, rgba(124,58,237,0.12), rgba(236,72,153,0.08))'
-          : 'transparent',
-        border: isActive ? '1px solid rgba(124,58,237,0.25)' : '1px solid transparent',
-        color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
+        background: isActive ? 'rgba(194, 74, 0, 0.07)' : (hovered ? 'rgba(0,0,0,0.04)' : 'transparent'),
+        border: 'none',
+        borderLeft: collapsed ? 'none' : `2px solid ${isActive ? 'var(--accent-start)' : 'transparent'}`,
+        color: isActive ? 'var(--accent-start)' : (hovered ? 'var(--text-primary)' : 'var(--text-secondary)'),
         cursor: 'pointer',
-        transition: 'all var(--transition-base)',
-        position: 'relative',
+        transition: 'all var(--transition-fast)',
         flexShrink: 0,
+        textAlign: 'left',
+        borderRadius: collapsed ? '6px' : '0 6px 6px 0',
       }}
     >
-      <Icon
-        size={16}
-        style={{
-          color: isActive ? 'var(--accent-start)' : 'inherit',
-          flexShrink: 0,
-        }}
-      />
-      {!collapsed && (
-        <span style={{ fontSize: '13px', fontWeight: isActive ? '600' : '400', flex: 1, textAlign: 'left' }}>
-          {label}
-        </span>
+      {collapsed ? (
+        <Icon
+          size={14}
+          style={{ color: isActive ? 'var(--accent-start)' : 'inherit', flexShrink: 0 }}
+        />
+      ) : (
+        <>
+          <span style={{
+            fontFamily: 'var(--font-sans)',
+            fontSize: '13px',
+            fontWeight: isActive ? '600' : '400',
+            flex: 1,
+            lineHeight: 1.3,
+          }}>
+            {label}
+          </span>
+        </>
       )}
-      {!collapsed && isVisited && !isActive && (
-        <span style={{
-          width: '6px',
-          height: '6px',
-          borderRadius: '50%',
-          background: 'var(--accent-start)',
-          opacity: 0.6,
-          flexShrink: 0,
-        }} />
-      )}
-    </motion.button>
+    </button>
   )
 }
 
-function NavSection({ title, items, pathPrefix, collapsed, location }) {
+function NavSection({ title, sectionNum, items, pathPrefix, collapsed, location }) {
   const { isVisited } = useProgress()
 
   return (
     <div style={{ marginBottom: '24px' }}>
-      {!collapsed && (
-        <p style={{
-          fontSize: '10px',
-          fontWeight: '700',
-          letterSpacing: '0.1em',
-          color: 'var(--text-secondary)',
-          textTransform: 'uppercase',
-          padding: '0 12px',
-          marginBottom: '6px',
+      {!collapsed ? (
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '7px',
+          padding: '0 14px 7px 0',
+          marginBottom: '2px',
         }}>
-          {title}
-        </p>
+          <span style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '9px',
+            fontWeight: '500',
+            color: 'var(--accent-start)',
+            letterSpacing: '0.04em',
+            opacity: 0.9,
+          }}>
+            {String(sectionNum).padStart(2, '0')}
+          </span>
+          <div style={{ flex: 1, height: '1px', background: 'var(--border)' }} />
+          <span style={{
+            fontFamily: 'var(--font-sans)',
+            fontSize: '9px',
+            fontWeight: '700',
+            letterSpacing: '0.14em',
+            color: 'var(--text-secondary)',
+            textTransform: 'uppercase',
+            whiteSpace: 'nowrap',
+          }}>
+            {title}
+          </span>
+        </div>
+      ) : (
+        <div style={{ height: '1px', background: 'var(--border)', margin: '6px 10px' }} />
       )}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
+
+      <div style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '1px',
+      }}>
         {items.map(item => {
           const path = `${pathPrefix}/${item.slug}`
           const isActive = location.pathname === path
@@ -115,11 +135,10 @@ export default function Sidebar({ mobileOpen, onMobileClose }) {
   const navigate = useNavigate()
   const { isVisited } = useProgress()
 
-  const width = collapsed ? 60 : 260
+  const width = collapsed ? 52 : 248
 
   return (
     <>
-      {/* Mobile overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -128,11 +147,9 @@ export default function Sidebar({ mobileOpen, onMobileClose }) {
             exit={{ opacity: 0 }}
             onClick={onMobileClose}
             style={{
-              position: 'fixed',
-              inset: 0,
-              background: 'rgba(0,0,0,0.6)',
-              zIndex: 40,
-              display: 'none',
+              position: 'fixed', inset: 0,
+              background: 'rgba(24, 20, 15, 0.5)',
+              zIndex: 40, display: 'none',
             }}
             className="mobile-overlay"
           />
@@ -141,14 +158,12 @@ export default function Sidebar({ mobileOpen, onMobileClose }) {
 
       <motion.aside
         animate={{ width }}
-        transition={{ duration: 0.25, ease: 'easeInOut' }}
+        transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
         style={{
           position: 'fixed',
-          top: 0,
-          left: 0,
+          top: 0, left: 0,
           height: '100vh',
-          background: 'rgba(246, 243, 255, 0.95)',
-          backdropFilter: 'blur(20px)',
+          background: 'var(--bg-card)',
           borderRight: '1px solid var(--border)',
           zIndex: 50,
           display: 'flex',
@@ -156,14 +171,14 @@ export default function Sidebar({ mobileOpen, onMobileClose }) {
           overflow: 'hidden',
         }}
       >
-        {/* Logo */}
+        {/* Brand */}
         <div style={{
-          padding: collapsed ? '16px 0' : '16px',
+          padding: collapsed ? '14px 0' : '18px 14px 14px',
           display: 'flex',
-          alignItems: 'center',
+          alignItems: collapsed ? 'center' : 'flex-end',
           justifyContent: collapsed ? 'center' : 'space-between',
           borderBottom: '1px solid var(--border)',
-          minHeight: '56px',
+          minHeight: '60px',
           flexShrink: 0,
         }}>
           {!collapsed && (
@@ -171,28 +186,63 @@ export default function Sidebar({ mobileOpen, onMobileClose }) {
               onClick={() => navigate('/')}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+              transition={{ duration: 0.15 }}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, textAlign: 'left' }}
             >
-              <span className="gradient-text" style={{ fontSize: '16px', fontWeight: '800', letterSpacing: '-0.02em' }}>
-                UX Principles
-              </span>
+              <div style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: '22px',
+                fontWeight: '600',
+                fontStyle: 'italic',
+                color: 'var(--text-primary)',
+                lineHeight: 1,
+                letterSpacing: '-0.01em',
+              }}>
+                UX
+                <span style={{ color: 'var(--accent-start)', marginLeft: '2px' }}>.</span>
+              </div>
+              <div style={{
+                fontFamily: 'var(--font-sans)',
+                fontSize: '10px',
+                fontWeight: '500',
+                color: 'var(--text-secondary)',
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                marginTop: '1px',
+              }}>
+                Principles
+              </div>
             </motion.button>
           )}
+
+          {collapsed && (
+            <button
+              onClick={() => navigate('/')}
+              style={{
+                background: 'none', border: 'none', cursor: 'pointer',
+                fontFamily: 'var(--font-display)',
+                fontSize: '15px', fontWeight: '600', fontStyle: 'italic',
+                color: 'var(--text-primary)', padding: 0,
+              }}
+            >
+              UX<span style={{ color: 'var(--accent-start)' }}>.</span>
+            </button>
+          )}
+
           <button
             onClick={() => setCollapsed(!collapsed)}
             style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              color: 'var(--text-secondary)',
-              padding: '4px',
-              borderRadius: '6px',
-              display: 'flex',
-              alignItems: 'center',
+              background: 'none', border: 'none', cursor: 'pointer',
+              color: 'var(--text-secondary)', padding: '4px',
+              display: 'flex', alignItems: 'center',
+              borderRadius: '4px',
               transition: 'color var(--transition-fast)',
+              flexShrink: 0,
             }}
+            onMouseEnter={e => e.currentTarget.style.color = 'var(--accent-start)'}
+            onMouseLeave={e => e.currentTarget.style.color = 'var(--text-secondary)'}
           >
-            {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
+            {collapsed ? <ChevronRight size={13} /> : <ChevronLeft size={13} />}
           </button>
         </div>
 
@@ -201,10 +251,14 @@ export default function Sidebar({ mobileOpen, onMobileClose }) {
           flex: 1,
           overflowY: 'auto',
           overflowX: 'hidden',
-          padding: collapsed ? '16px 8px' : '16px 12px',
+          padding: collapsed ? '14px 0' : '18px 0 18px 14px',
+          scrollbarWidth: 'none',
         }}>
+          <style>{`nav::-webkit-scrollbar { display: none; }`}</style>
+
           <NavSection
             title="Principles"
+            sectionNum={1}
             items={chapters}
             pathPrefix="/chapter"
             collapsed={collapsed}
@@ -212,32 +266,12 @@ export default function Sidebar({ mobileOpen, onMobileClose }) {
           />
           <NavSection
             title="Flow Lab"
+            sectionNum={2}
             items={flows}
             pathPrefix="/flow"
             collapsed={collapsed}
             location={location}
           />
-          <NavSection
-            title="Case Studies"
-            items={cases}
-            pathPrefix="/case"
-            collapsed={collapsed}
-            location={location}
-          />
-
-          {/* Map link */}
-          {!collapsed && (
-            <div style={{ borderTop: '1px solid var(--border)', paddingTop: '16px' }}>
-              <NavItem
-                icon="Map"
-                label="Principle Map"
-                path="/map"
-                collapsed={collapsed}
-                isActive={location.pathname === '/map'}
-                isVisited={isVisited('map')}
-              />
-            </div>
-          )}
         </nav>
       </motion.aside>
 

@@ -1,45 +1,50 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Fira+Code:wght@400;500&display=swap');
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #FFFFFF;
-  --bg-card: #F6F3FF;
-  --bg-card-hover: #EDE8FF;
-  --text-primary: #1A1130;
-  --text-secondary: #7868A6;
-  --accent-start: #7C3AED;
-  --accent-end: #EC4899;
-  --accent-cyan: #06B6D4;
-  --accent-coral: #FF6B6B;
-  --accent-yellow: #FBBF24;
-  --success: #10B981;
-  --warning: #F59E0B;
-  --error: #EF4444;
-  --border: #E4DAFF;
+  /* Warm parchment light theme */
+  --bg-primary: #F5F0E8;
+  --bg-card: #ECE6DB;
+  --bg-card-hover: #E4DDD1;
+  --text-primary: #18140F;
+  --text-secondary: #7D7168;
+  --accent-start: #C24A00;
+  --accent-end: #8B2E00;
+  --accent-cyan: #2A7A72;
+  --accent-coral: #C24A00;
+  --accent-yellow: #B07A00;
+  --success: #2A6B4A;
+  --warning: #B07A00;
+  --error: #C02B2B;
+  --border: #D8D0C2;
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --sidebar-width: 260px;
-  --sidebar-collapsed: 60px;
-  --topbar-height: 56px;
+  --font-sans: 'Figtree', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Figtree', system-ui, sans-serif;
+  --font-mono: 'Fira Code', 'Courier New', monospace;
+
+  --sidebar-width: 248px;
+  --sidebar-collapsed: 52px;
+  --topbar-height: 52px;
   --content-max: 900px;
 
   --space-1: 4px;
   --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
+  --space-3: 14px;
+  --space-4: 20px;
+  --space-6: 32px;
+  --space-8: 44px;
+  --space-12: 56px;
+  --space-16: 72px;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
 
-  --transition-fast: 150ms ease;
-  --transition-base: 250ms ease;
-  --transition-slow: 400ms ease;
+  --transition-fast: 140ms ease;
+  --transition-base: 220ms ease;
+  --transition-slow: 380ms ease;
 }
 
 *, *::before, *::after {
@@ -62,98 +67,97 @@ html, body, #root {
 body {
   background-color: var(--bg-primary);
   background-image:
-    radial-gradient(ellipse at 15% 10%, rgba(124, 58, 237, 0.07) 0%, transparent 45%),
-    radial-gradient(ellipse at 85% 85%, rgba(236, 72, 153, 0.07) 0%, transparent 45%),
-    radial-gradient(ellipse at 75% 10%, rgba(6, 182, 212, 0.05) 0%, transparent 35%),
-    radial-gradient(ellipse at 20% 80%, rgba(255, 107, 107, 0.05) 0%, transparent 35%),
-    radial-gradient(circle, rgba(124, 58, 237, 0.06) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+    radial-gradient(ellipse 70% 60% at 100% 0%, rgba(194, 74, 0, 0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgba(194, 74, 0, 0.04) 0%, transparent 55%);
   overflow-x: hidden;
 }
 
 /* Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #F6F3FF;
-}
-::-webkit-scrollbar-thumb {
-  background: #C4B5FD;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #7C3AED;
-}
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-start); }
 
 /* Focus styles */
 *:focus-visible {
-  outline: 2px solid var(--accent-start);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 1.5px solid var(--accent-start);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
-/* Gradient text utility */
+/* Chapter hero headings use the editorial display font */
+h1 {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+/* Hero subtitle paragraphs, Cormorant roman (not italic) for harmony with the h1 */
+.chapter-hero p {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.55;
+}
+
+/* Monospace for code and labels */
+code, pre, .mono {
+  font-family: var(--font-mono);
+}
+
+/* Gradient text, terracotta to sienna */
 .gradient-text {
-  background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+  background: linear-gradient(135deg, var(--accent-start) 20%, var(--accent-end) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Glass card */
+/* Solid card (no glassmorphism) */
 .glass-card {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(124, 58, 237, 0.15);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
 }
 
-/* Range input base styles */
+/* Range inputs */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   background: transparent;
   cursor: pointer;
 }
-
 input[type="range"]::-webkit-slider-runnable-track {
-  height: 6px;
-  border-radius: 3px;
-  background: #E4DAFF;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
 }
-
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+  background: var(--accent-start);
   margin-top: -6px;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 0 3px rgba(194, 74, 0, 0.18);
   transition: box-shadow var(--transition-fast);
 }
-
 input[type="range"]::-webkit-slider-thumb:hover {
-  box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 0 0 5px rgba(194, 74, 0, 0.25);
 }
-
 input[type="range"]::-moz-range-track {
-  height: 6px;
-  border-radius: 3px;
-  background: #E4DAFF;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
 }
-
 input[type="range"]::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+  background: var(--accent-start);
   border: none;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 0 0 3px rgba(194, 74, 0, 0.18);
 }
 
 /* Float animation for principle map */

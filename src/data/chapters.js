@@ -1,6 +1,5 @@
 export const chapters = [
   { id: 'hierarchy', title: 'Visual Hierarchy', slug: 'hierarchy', icon: 'Layers' },
-  { id: 'contrast', title: 'Contrast', slug: 'contrast', icon: 'Circle' },
   { id: 'alignment', title: 'Alignment', slug: 'alignment', icon: 'AlignLeft' },
   { id: 'proximity', title: 'Proximity & Grouping', slug: 'proximity', icon: 'Group' },
   { id: 'repetition', title: 'Repetition & Consistency', slug: 'repetition', icon: 'Copy' },

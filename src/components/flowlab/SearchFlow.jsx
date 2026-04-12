@@ -2,10 +2,10 @@ import { useState } from 'react'
 import TogglePanel from '../shared/TogglePanel'
 
 const RESULTS = [
-  { title: 'UX Design Principles — Complete Guide 2026', url: 'uxdesign.cc/principles', desc: 'A comprehensive guide to the core principles of user experience design, including hierarchy, contrast, and more.', type: 'article' },
+  { title: 'UX Design Principles, Complete Guide 2026', url: 'uxdesign.cc/principles', desc: 'A comprehensive guide to the core principles of user experience design, including hierarchy, contrast, and more.', type: 'article' },
   { title: 'UI/UX Design Course | Coursera', url: 'coursera.org/ux-design', desc: 'Learn UX design from industry experts. Covers research, prototyping, and visual design principles.', type: 'course' },
-  { title: 'What is UX Design? — Nielsen Norman Group', url: 'nngroup.com/ux-design', desc: 'The leading authority on UX explains the definition, process, and best practices for user experience design.', type: 'article' },
-  { title: 'UX Design Tools — Figma, Adobe XD, Sketch', url: 'designtools.co/comparison', desc: 'Compare the top UX design tools used by professionals in 2026.', type: 'tools' },
+  { title: 'What is UX Design?, Nielsen Norman Group', url: 'nngroup.com/ux-design', desc: 'The leading authority on UX explains the definition, process, and best practices for user experience design.', type: 'article' },
+  { title: 'UX Design Tools, Figma, Adobe XD, Sketch', url: 'designtools.co/comparison', desc: 'Compare the top UX design tools used by professionals in 2026.', type: 'tools' },
   { title: 'Gestalt Principles in UX Design', url: 'medium.com/gestalt-ux', desc: 'How Gestalt psychology principles directly apply to modern interface design decisions.', type: 'article' },
 ]
 
@@ -31,14 +31,14 @@ export default function SearchFlow() {
   }
 
   return (
-    <div style={{ padding: '32px', maxWidth: '900px', margin: '0 auto' }}>
-      <div style={{ marginBottom: '24px' }}>
+    <div style={{ padding: '48px 36px', maxWidth: '900px', margin: '0 auto' }}>
+      <div style={{ marginBottom: '36px' }}>
         <h1 style={{ fontSize: '28px', fontWeight: '900', color: 'var(--text-primary)', marginBottom: '6px' }}>Search → Result → Action</h1>
         <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>Type a query and explore how UX patterns affect the search experience.</p>
       </div>
 
       <div style={{ display: 'flex', gap: '24px', alignItems: 'flex-start' }}>
-        <div style={{ flex: 1, background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-xl)', padding: '24px' }}>
+        <div style={{ flex: 1, background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-xl)', padding: '36px' }}>
           {/* Search bar */}
           <div style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
             <div style={{ flex: 1, position: 'relative' }}>

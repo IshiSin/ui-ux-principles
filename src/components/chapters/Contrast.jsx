@@ -56,7 +56,7 @@ function ContrastPlayground() {
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0 }}>
         {/* Preview */}
         <div style={{
-          padding: '32px 28px',
+          padding: '44px 36px',
           background: bgColor,
           borderRight: '1px solid var(--border)',
           minHeight: '220px',
@@ -66,7 +66,7 @@ function ContrastPlayground() {
             Design for Everyone
           </h2>
           <p style={{ fontSize: '15px', color: textColor, lineHeight: 1.6, marginBottom: '20px', transition: 'color 0.2s ease', opacity: 0.8 }}>
-            Contrast is not just aesthetic — it's about accessibility. 1 in 12 men have some form of color vision deficiency.
+            Contrast is not just aesthetic, it's about accessibility. 1 in 12 men have some form of color vision deficiency.
           </p>
           <button style={{
             padding: '11px 22px',
@@ -84,8 +84,8 @@ function ContrastPlayground() {
         </div>
 
         {/* Ratios */}
-        <div style={{ padding: '28px' }}>
-          <div style={{ marginBottom: '20px' }}>
+        <div style={{ padding: '40px' }}>
+          <div style={{ marginBottom: '28px' }}>
             <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>Text / Background</p>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <span style={{ fontSize: '28px', fontWeight: '800', color: 'var(--text-primary)' }}>
@@ -107,7 +107,7 @@ function ContrastPlayground() {
             </p>
           </div>
 
-          <div style={{ marginBottom: '20px' }}>
+          <div style={{ marginBottom: '28px' }}>
             <p style={{ fontSize: '12px', color: 'var(--text-secondary)', marginBottom: '8px' }}>White / Button</p>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <span style={{ fontSize: '28px', fontWeight: '800', color: 'var(--text-primary)' }}>
@@ -126,7 +126,7 @@ function ContrastPlayground() {
             </div>
           </div>
 
-          <div style={{ borderTop: '1px solid var(--border)', paddingTop: '16px' }}>
+          <div style={{ borderTop: '1px solid var(--border)', paddingTop: '24px' }}>
             <p style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px', fontWeight: '600' }}>WCAG Guidelines</p>
             {[
               { label: 'AA Normal Text', min: '4.5:1' },
@@ -144,10 +144,10 @@ function ContrastPlayground() {
 
       {/* Color pickers */}
       <div style={{
-        padding: '20px 28px',
+        padding: '28px 40px',
         borderTop: '1px solid var(--border)',
         display: 'flex',
-        gap: '24px',
+        gap: '32px',
         flexWrap: 'wrap',
       }}>
         {[
@@ -198,7 +198,7 @@ function AccessibilityMock() {
     }}>
       <p style={{ fontSize: '16px', color: '#555', marginBottom: '12px' }}>Welcome back!</p>
       <p style={{ fontSize: '14px', color: '#444', lineHeight: 1.6, marginBottom: '20px' }}>
-        This text is very hard to read. The contrast ratio is below 2:1 — far below the required 4.5:1.
+        This text is very hard to read. The contrast ratio is below 2:1, far below the required 4.5:1.
       </p>
       <button style={{
         padding: '10px 20px',
@@ -224,8 +224,8 @@ export default function Contrast() {
             <span className="gradient-text">Contrast</span> makes the<br />
             invisible visible.
           </h1>
-          <p style={{ fontSize: '18px', color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto' }}>
-            Low contrast isn't just ugly — it excludes users. Accessibility starts with contrast.
+          <p style={{ color: 'var(--text-secondary)', maxWidth: '520px', margin: '0 auto' }}>
+            Low contrast isn't just ugly, it excludes users. Accessibility starts with contrast.
           </p>
         </div>
       }
@@ -234,7 +234,7 @@ export default function Contrast() {
         <GoodBadToggle
           bad={
             <div style={{ padding: '16px' }}>
-              <div style={{ background: '#1a1a24', borderRadius: '12px', padding: '28px', maxWidth: '360px' }}>
+              <div style={{ background: '#1a1a24', borderRadius: '12px', padding: '40px', maxWidth: '360px' }}>
                 <p style={{ color: '#555', fontSize: '14px', marginBottom: '8px' }}>Username</p>
                 <div style={{ background: '#222', border: '1px solid #333', borderRadius: '6px', padding: '10px', marginBottom: '16px' }}>
                   <span style={{ color: '#555', fontSize: '14px' }}>Enter your username</span>
@@ -247,7 +247,7 @@ export default function Contrast() {
           }
           good={
             <div style={{ padding: '16px' }}>
-              <div style={{ background: '#1a1030', borderRadius: '12px', padding: '28px', maxWidth: '360px', border: '1px solid rgba(124,58,237,0.3)' }}>
+              <div style={{ background: '#1a1030', borderRadius: '12px', padding: '40px', maxWidth: '360px', border: '1px solid rgba(124,58,237,0.3)' }}>
                 <p style={{ color: '#F0F0F5', fontSize: '14px', fontWeight: '600', marginBottom: '8px' }}>Username</p>
                 <div style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '6px', padding: '10px', marginBottom: '16px' }}>
                   <span style={{ color: 'rgba(255,255,255,0.45)', fontSize: '14px' }}>Enter your username</span>

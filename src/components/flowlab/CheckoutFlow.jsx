@@ -25,14 +25,14 @@ export default function CheckoutFlow() {
   ]
 
   return (
-    <div style={{ padding: '32px', maxWidth: '900px', margin: '0 auto' }}>
-      <div style={{ marginBottom: '24px' }}>
+    <div style={{ padding: '48px 36px', maxWidth: '900px', margin: '0 auto' }}>
+      <div style={{ marginBottom: '36px' }}>
         <h1 style={{ fontSize: '28px', fontWeight: '900', color: 'var(--text-primary)', marginBottom: '6px' }}>E-commerce Checkout</h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>Full interactive demo coming soon — explore the step structure and toggle UX patterns.</p>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '14px' }}>Full interactive demo coming soon, explore the step structure and toggle UX patterns.</p>
       </div>
 
       <div style={{ display: 'flex', gap: '24px', alignItems: 'flex-start' }}>
-        <div style={{ flex: 1, background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-xl)', padding: '32px' }}>
+        <div style={{ flex: 1, background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 'var(--radius-xl)', padding: '44px' }}>
           {/* Progress bar */}
           {settings.progressBar && (
             <div style={{ marginBottom: '32px' }}>
@@ -79,7 +79,7 @@ export default function CheckoutFlow() {
 
             {settings.guestCheckout && step === 0 && (
               <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                <span style={{ color: 'var(--accent-start)', cursor: 'pointer', fontWeight: '600' }}>Continue as guest</span> — no account needed
+                <span style={{ color: 'var(--accent-start)', cursor: 'pointer', fontWeight: '600' }}>Continue as guest</span>, no account needed
               </p>
             )}
 
