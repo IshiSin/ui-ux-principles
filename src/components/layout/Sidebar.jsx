@@ -191,26 +191,26 @@ export default function Sidebar({ mobileOpen, onMobileClose }) {
             >
               <div style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '22px',
-                fontWeight: '600',
+                fontSize: '20px',
+                fontWeight: '800',
                 fontStyle: 'italic',
-                color: 'var(--text-primary)',
                 lineHeight: 1,
-                letterSpacing: '-0.01em',
+                letterSpacing: '-0.02em',
+                background: 'linear-gradient(135deg, var(--accent-start), var(--accent-end))',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
               }}>
-                UX
-                <span style={{ color: 'var(--accent-start)', marginLeft: '2px' }}>.</span>
+                UI/UX
               </div>
               <div style={{
                 fontFamily: 'var(--font-sans)',
                 fontSize: '10px',
                 fontWeight: '500',
                 color: 'var(--text-secondary)',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                marginTop: '1px',
+                letterSpacing: '0.08em',
+                marginTop: '3px',
               }}>
-                Principles
+                for beginners
               </div>
             </motion.button>
           )}
@@ -225,7 +225,13 @@ export default function Sidebar({ mobileOpen, onMobileClose }) {
                 color: 'var(--text-primary)', padding: 0,
               }}
             >
-              UX<span style={{ color: 'var(--accent-start)' }}>.</span>
+              <span style={{
+                background: 'linear-gradient(135deg, var(--accent-start), var(--accent-end))',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                fontStyle: 'italic',
+                fontWeight: '800',
+              }}>U</span>
             </button>
           )}
 
